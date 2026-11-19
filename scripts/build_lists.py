@@ -37,8 +37,8 @@ Rules (README line numbers as of the commit that adds this script):
     counts, level C pair counts).
   - Augmentation input (final stage, stop code B09). train_aug.csv: ASCII, LF,
     header sentence_id,label,text_sha256_12, sentence_id = augmentation case
-    ID (aug-01-<case|space|char>-NNNNNN, aug-03-NNNNNN, aug-04-NNN,
-    aug-05-NNN), strictly ascending, no quoting. cases.csv: the 16 case
+    ID (aug-01-<case|space|char>-NNNNNN, aug-03-NNNNNN), strictly
+    ascending, no quoting. cases.csv: the 16 case
     columns (case_id ... text), read with the csv module (strict), text = the
     field unchanged. Every listed case must exist in cases.csv with status
     `assigned`, the same label and h12(text) equal to text_sha256_12.
@@ -333,8 +333,8 @@ EXPECTED = {
 # to pin them (with README 3.2), from the B02 lines of one run on the frozen augmentation. B09 allows no
 # augmentation case that equals a test row, so test_clean / test_excluded can only repeat the
 # pre-augmentation counts above (augmentation_overlap 0).
-EXPECTED_FINAL = {  # pinned 2026-11-17 on the reviewed augmentation (README 3.2, 5.3)
-    "augmentation": {"rows": 1697, "0": 850, "1": 847},  # rows of train_aug.csv, by label
+EXPECTED_FINAL = {  # pinned 2026-11-19 on the reviewed augmentation without AUG-04/05 (README 3.2, 5.3)
+    "augmentation": {"rows": 1197, "0": 600, "1": 597},  # rows of train_aug.csv, by label
     "augmentation_level_c": {"validation": 0, "test": 0},  # one_word_edit pairs, counted only
     "test_clean": {"rows": 1985, "0": 1043, "1": 942},
     "test_excluded": {"rows": 116, "train_overlap": 0, "augmentation_overlap": 0, "validation_overlap": 116},
@@ -400,7 +400,7 @@ AUG_LIST_HEADER = "sentence_id,label,text_sha256_12"
 AUG_CASE_COLUMNS = ("case_id", "group_id", "source_split", "source_id", "purpose", "condition", "subtype",
                     "eval_group", "label", "position", "context_ids", "generator", "generator_version",
                     "status", "auto_flags", "text")
-AUG_ID_RE = re.compile(r"aug-01-(?:case|space|char)-[0-9]{6}|aug-03-[0-9]{6}|aug-0[45]-[0-9]{3}")
+AUG_ID_RE = re.compile(r"aug-01-(?:case|space|char)-[0-9]{6}|aug-03-[0-9]{6}")
 AUG_USABLE_STATUS = "assigned"
 AUG_REFERENCES = ("validation", "test")  # whole original splits compared with the augmentation cases
 

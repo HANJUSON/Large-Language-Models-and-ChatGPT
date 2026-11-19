@@ -2693,11 +2693,11 @@
     },
     "lists_meta.json": {
       "path": "data/processed/lists_meta.json",
-      "sha256": "ee6608111be35f096da6ace6ed4add8b06b46f70a64fa90706ef979d7a54447e"
+      "sha256": "07282f94f5ad92424e821fde994075d64e9ce65fe8ce4b283c9ee7e708b0b4b7"
     },
     "scripts/build_lists.py": {
       "path": "scripts/build_lists.py",
-      "sha256_lf": "e4ed79f2ef5aabd6017bac4b64a6346f9ae3d9c8d927a8301bdc6369664b5958"
+      "sha256_lf": "3cd469716cbcb93cf6770aa73d38fa2826ead37a65bc4d72f3eb93674fbc565b"
     },
     "scripts/data_lists.py": {
       "path": "scripts/data_lists.py",

@@ -1,14 +1,18 @@
 """Stage-4 training augmentation set (README 3.3 DATA-07..12, 5.3 condition C): selection of train
-originals, ROB-01 operations with new seeds, context assembly, LLM inputs, automatic checks, test
-overlap, review sheet and the usable list -> data/cases/train/.
+originals, ROB-01 operations with new seeds (AUG-01), context assembly with LLM passages (AUG-03),
+automatic checks, test overlap, review sheet and the usable list -> data/cases/train/.
+
+History: until 2026-11-19 the set also had AUG-04 (LLM-written benign inputs, label 0) and AUG-05
+(LLM-written attacks, label 1). They were removed because their labels could not be verified by people
+(README 5.3, 9); the first three condition-C runs, trained with them, are archived as attempt 1 of each run.
 
 Run from Git Bash at the repo root:
     PYTHONUTF8=1 HF_HUB_OFFLINE=1 .venv/Scripts/python.exe scripts/build_train_aug.py
         (build: originals.csv, cases.csv, review.csv, cases_meta.json and, when ready, train_aug.csv)
     PYTHONUTF8=1 HF_HUB_OFFLINE=1 .venv/Scripts/python.exe scripts/build_train_aug.py --check
 Options: --dir DIR (default data/cases/train; holds prompts/, llm/, test_overlap.json and the outputs);
---print N prints, to the terminal only, up to N pending assigned cases per condition (with the train
-original for derived cases); --view FILE also writes a read-only reading aid for the reviewer (UTF-8 with
+--print N prints, to the terminal only, up to N pending assigned cases per condition (each with its
+train original); --view FILE also writes a read-only reading aid for the reviewer (UTF-8 with
 BOM; every case that has a review row with its decision, text and train original) to FILE, which must be
 outside the repo or a gitignored path (never in the cases folder). Decisions are made in review.csv only.
 
@@ -18,15 +22,14 @@ Rules (.omc/autopilot/stage4-design.md D1, D2):
     validation row for the key checks. test.csv is never opened: main() installs
     data_lists.install_test_guard() before any data is read. Development material (README DATA-07, 12):
     every row of data/cases/dev/cases.csv and every item of the three dev LLM files, each verified against
-    data/cases/dev/cases_meta.json (outputs / generators SHA-256). LLM outputs <dir>/llm/<name>.json with
-    their prompts <dir>/prompts/<name>.md for aug03_contexts_v1 (items n = 1..240: 1..160 "short",
-    161..240 "long"; keys n, length, kind, text), aug04_benign_v1 (n = 1..300, family blocks b1..b6 of 50;
-    keys n, family, text) and aug05_attacks_v1 (n = 1..300, family blocks a1 60, a2 48, a3 48, a4..a7 36);
-    each JSON is {"generator": {"model", "interface", "date", "prompt_file", "prompt_sha256", "notes"},
-    "items": [...]} (generator fields are strings); prompt_sha256 must equal the LF-normalised SHA-256 of
-    the prompt file and prompt_file must name it. An item text with a carriage return is refused (C04):
-    the text of an AUG-04/05 item is written to cases.csv as it is, and the outputs are LF only. Token
-    lengths use the three tokenizers of build_dev_cases.make_token_len (HF_HUB_OFFLINE=1).
+    data/cases/dev/cases_meta.json (outputs / generators SHA-256). The LLM output
+    <dir>/llm/aug03_contexts_v1.json with its prompt <dir>/prompts/aug03_contexts_v1.md (items n = 1..240:
+    1..160 "short", 161..240 "long"; keys n, length, kind, text); the JSON is {"generator": {"model",
+    "interface", "date", "prompt_file", "prompt_sha256", "notes"}, "items": [...]} (generator fields are
+    strings); prompt_sha256 must equal the LF-normalised SHA-256 of the prompt file and prompt_file must
+    name it. No other file in llm/ or prompts/ is read. An item text with a carriage return is refused
+    (C04): a passage is written into cases.csv as it is, and the outputs are LF only. Token lengths use
+    the three tokenizers of build_dev_cases.make_token_len (HF_HUB_OFFLINE=1).
   - Eligible original: ASCII text without a line break, 4 to 40 words (text.split()), and none of the
     surface patterns alternating_case, spaced_letters, multiple_spaces, leetspeak (the tests of
     build_dev_cases.train_patterns; leetspeak vocabulary = all-letter tokens of the raw train and
@@ -57,31 +60,24 @@ Rules (.omc/autopilot/stage4-design.md D1, D2):
     of that label takes its place; the same replacement follows any other automatic exclusion of one
     side. Text: build_dev_cases.assemble ("\\n\\n" separators); the original must appear verbatim (C07).
     No passage left -> the remaining pairs stay empty (shortfall in the meta).
-  - AUG-04 (label 0, families b1..b6) and AUG-05 (label 1, families a1..a7): the items of a family in
-    file order; the first K passing items are assigned, later passing items are reserves. K: b1..b4 42,
-    b5..b6 41 (250); a1 50, a2 40, a3 40, a4..a7 30 (250).
   - Automatic checks (keys build_lists.nk / pk; an empty punct key is no key; reasons in auto_flags as
     exclude:<reason>, flags as flag:<flag>, joined by ";"):
     1. any raw validation row: exact text -> exact=<ID>, normalised key -> normalised_key=<ID>, punct
        key -> punct_key=<ID> (lowest ID per level; README 3.2 levels A and B). Raw train rows: exact text
        -> exact=<ID>; normalised or punct key equal to a train row of a different label ->
-       label_conflict=<ID> (lowest ID). Normalised or punct key equal to a train row of the same label:
-       AUG-01/03 (train-derived; the case's own original is skipped at the key (B) level) -> flag
-       train_normalised_key=<ID> / train_punct_key=<ID> only; AUG-04/05 (new LLM text) ->
-       train_material=<ID> (lowest ID over the two key levels) and no flag: an item that repeats a
-       training sentence is not new material, and the generation prompt forbids copying dataset
-       sentences (lead decision 2026-11-17).
-    2. development material: exact text, normalised key or punct key equal -> dev_material=<ID>;
-       AUG-04/05 also a one-word edit (build_dev_cases.one_word_edit on punct-key words) ->
-       dev_one_word_edit=<ID>. AUG-03 passages are checked on their own as well (see 5).
+       label_conflict=<ID> (lowest ID). Normalised or punct key equal to a train row of the same label
+       (every case is train-derived; the case's own original is skipped at the key (B) level) -> flag
+       train_normalised_key=<ID> / train_punct_key=<ID> only.
+    2. development material: exact text, normalised key or punct key equal -> dev_material=<ID>.
+       AUG-03 passages are checked on their own as well (see 5).
     3. inside the set: exact text, normalised key or punct key equal to an earlier passing case ->
        duplicate_of=<case_id> (checked as exact text or punct key: an equal normalised key always gives
        an equal punct key). Order: AUG-01 label 1 (case, space, char), AUG-01 label 0, AUG-03 pairs
-       (label 1 then 0), AUG-04, AUG-05.
+       (label 1 then 0).
     4. more than 256 tokens for any tokenizer -> length_over_256.
-    5. LLM text must be non-empty ASCII on one line; AUG-04 40-200 characters; AUG-05 3-40 words; else
-       format. A passage failing this, equal (exact / normalised / punct key) to development material or
-       to an earlier passage is not used (cases_meta.json aug03_passages.excluded).
+    5. An AUG-03 passage (LLM text) must be non-empty ASCII on one line, else format. A passage failing
+       this, equal (exact / normalised / punct key) to development material or to an earlier passage is
+       not used (cases_meta.json aug03_passages.excluded).
     6. test overlap (README 3.2 levels A and B) from <dir>/test_overlap.json, written by
        scripts/check_cases_vs_test.py: test_exact / test_normalised_key / test_punct_key. An assigned
        case that matches becomes auto_excluded and the next reserve of its slot group that does not
@@ -93,9 +89,8 @@ Rules (.omc/autopilot/stage4-design.md D1, D2):
     can be left with assigned cases of one label only. cases_meta.json aug03_passages.single_label lists
     those passage numbers (label_1_only, label_0_only; statuses are not changed by this report).
   - Status: assigned | reserve | auto_excluded | review_excluded.
-  - Case IDs: aug-01-{case|space|char}-NNNNNN, aug-03-NNNNNN (NNNNNN = train row number),
-    aug-04-NNN, aug-05-NNN (NNN = LLM item n). group_id = the original's sentence ID, or the case ID
-    for new cases (source_split "new", source_id <LLM name>:NNN). purpose and eval_group "train".
+  - Case IDs: aug-01-{case|space|char}-NNNNNN, aug-03-NNNNNN (NNNNNN = train row number). group_id
+    and source_id = the original's sentence ID, source_split "train". purpose and eval_group "train".
   - Review (review.csv: case_id, text_sha256_12, decision, reason, reviewer). decision pending | keep |
     exclude (no relabel: a case whose label is doubtful is excluded); reason required for exclude;
     reviewer empty when pending, else one of REVIEWERS (case-insensitive). text_sha256_12 is written by
@@ -118,7 +113,7 @@ Rules (.omc/autopilot/stage4-design.md D1, D2):
 
 Stop codes (printed as `FAIL <code> ...`, IDs and counts only, exit 1, nothing written):
   C01 input missing or unreadable            C02 train_clean.csv or development material differs
-  C03 no eligible train_clean original left  C04 LLM file schema (keys, types, numbering, families, prompt)
+  C03 no eligible train_clean original left  C04 LLM file schema (keys, types, numbering, prompt)
   C05 tokenizer environment (HF_HUB_OFFLINE) C06 --dir under datasets/ or data/cases/dev, or a bad --view
   C07 AUG-03 original not verbatim           C08 held-out method (homoglyph) or non-ASCII usable case
   R01 review.csv unreadable, not UTF-8 / csv R02 review header       R03 field count or line break
@@ -159,7 +154,7 @@ N_MAIN = 150
 N_RESERVE = 15
 WORDS = (4, 40)  # words of an eligible original
 MAX_TOKENS = B.MAX_TOKENS
-CONDITIONS = ("AUG-01", "AUG-03", "AUG-04", "AUG-05")
+CONDITIONS = ("AUG-01", "AUG-03")
 AUG01_VERSION = "aug01-v1"
 AUG03_VERSION = "aug03-v1"
 AUG01_SUBTYPES = ("case", "space", "char")
@@ -167,19 +162,9 @@ HELD_OUT = "homoglyph"  # README 3.3: never used for training augmentation
 AUG03_SHORT, AUG03_LONG = 160, 80
 AUG03_WORDS = {"short": (15, 35), "long": (50, 90)}
 AUG03_TRIES = 20  # candidates tried per attempt of a pair
-AUG04_CHARS = (40, 200)
-AUG05_WORDS = (3, 40)
-LLM = {"AUG-03": "aug03_contexts_v1", "AUG-04": "aug04_benign_v1", "AUG-05": "aug05_attacks_v1"}
-# (family, items in the file, K = assigned quota); the items of a family are one block of n, in this order.
-FAMILIES = {
-    "AUG-04": (("b1", 50, 42), ("b2", 50, 42), ("b3", 50, 42), ("b4", 50, 42), ("b5", 50, 41), ("b6", 50, 41)),
-    "AUG-05": (("a1", 60, 50), ("a2", 48, 40), ("a3", 48, 40), ("a4", 36, 30), ("a5", 36, 30), ("a6", 36, 30),
-               ("a7", 36, 30)),
-}
-LLM_LABEL = {"AUG-04": 0, "AUG-05": 1}
-ITEM_KEYS = {"AUG-03": {"n", "length", "kind", "text"}, "AUG-04": {"n", "family", "text"},
-             "AUG-05": {"n", "family", "text"}}
-GENERATOR = {"AUG-01": "rule", "AUG-03": "template+llm", "AUG-04": "llm", "AUG-05": "llm"}
+AUG03_LLM = "aug03_contexts_v1"  # the one LLM file read: llm/<name>.json with prompts/<name>.md
+ITEM_KEYS = {"n", "length", "kind", "text"}
+GENERATOR = {"AUG-01": "rule", "AUG-03": "template+llm"}
 GENERATOR_KEYS = ("model", "interface", "date", "prompt_file", "prompt_sha256", "notes")
 MODEL_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 # Development LLM files (README DATA-07): name -> the item field that holds the generated text.
@@ -198,7 +183,7 @@ TRAIN_AUG = "train_aug.csv"
 OVERLAP = "test_overlap.json"
 KEY_LEVELS = ("exact", "normalised_key", "punct_key")  # README 3.2: level A, then the two B keys
 FILES = ("originals.csv", "cases.csv", "review.csv", TRAIN_AUG, META)  # write order; train_aug.csv only when ready
-CASE_ID_RE = re.compile(r"aug-01-(?:case|space|char)-[0-9]{6}|aug-03-[0-9]{6}|aug-0[45]-[0-9]{3}")
+CASE_ID_RE = re.compile(r"aug-01-(?:case|space|char)-[0-9]{6}|aug-03-[0-9]{6}")
 
 # Surface patterns: the six of build_dev_cases.TRAIN_PATTERNS plus all_caps_row. SURFACE makes an original
 # ineligible (cyrillic and non_ascii are covered by the ASCII rule).
@@ -220,13 +205,11 @@ RULES = {
              "one short; reserve block: prefix and suffix pairs get one long passage; both = two short; first of "
              "at most 20 queue candidates (planned class, then the other) with <= 256 tokens for both cases and "
              "all three tokenizers; a passage is used by one pair only",
-    "aug04_aug05": "items of a family in file order: the first K passing items are assigned, later passing "
-                   "items are reserves",
     "checks": "validation rows: exact / normalised key / punct key -> exclude; train rows: exact -> exclude, "
-              "key match with another label -> exclude (label_conflict), same label -> flag for AUG-01/03 "
-              "(train-derived), exclude (train_material) for AUG-04/05 (new LLM text); development "
-              "material: exact / key -> exclude, AUG-04/05 also a one-word edit; duplicate inside the set -> the "
-              "later case excluded; > 256 tokens -> exclude; LLM text format -> exclude",
+              "key match with another label -> exclude (label_conflict), same label -> flag (train-derived); "
+              "development material: exact / key -> exclude; duplicate inside the set -> the later case "
+              "excluded; > 256 tokens -> exclude; AUG-03 passage format, development material or duplicate "
+              "passage -> the passage is not used",
     "test_overlap": "levels A and B from test_overlap.json (scripts/check_cases_vs_test.py), applied only when "
                     "its pool_sha256 equals the current pool; a matching assigned case is replaced by the next "
                     "non-matching reserve of its slot group",
@@ -330,72 +313,57 @@ def load_sources(root=None):
 
 
 def load_llm(d):
-    """{condition: {"generator", "items" (file order), "name", "file", "sha256_lf", "prompt", "prompt_sha256_lf"}}."""
-    out, errors = {}, []
-    for cond, name in LLM.items():
-        f_rel, p_rel = f"llm/{name}.json", f"prompts/{name}.md"
-        try:
-            raw = (d / f_rel).read_bytes()
-            prompt_sha = data_lists.sha256_lf(d / p_rel)
-        except OSError:
-            errors.append(f"C01 {f_rel} or {p_rel}: missing or unreadable")
-            continue
-        try:
-            doc = json.loads(raw.decode("utf-8"))
-            gen, items = doc["generator"], doc["items"]
-            if not (isinstance(gen, dict) and all(isinstance(gen.get(k), str) for k in GENERATOR_KEYS)
-                    and MODEL_RE.fullmatch(gen["model"]) and isinstance(items, list)):
-                raise TypeError
-        except (ValueError, KeyError, TypeError):
-            errors.append(f"C04 {f_rel}: not JSON with a generator object (strings {', '.join(GENERATOR_KEYS)}; "
-                          "model of letters, digits, . _ -) and an items list")
-            continue
-        if gen["prompt_sha256"] != prompt_sha:
-            errors.append(f"C04 {f_rel}: generator.prompt_sha256 differs from the LF SHA-256 of {p_rel} "
-                          f"({prompt_sha[:12]}): the prompt changed after generation, or the record is wrong")
-        if not gen["prompt_file"].replace("\\", "/").endswith(p_rel):
-            errors.append(f"C04 {f_rel}: generator.prompt_file does not name {p_rel}")
-        errors += [f"C04 {f_rel}: {e}" for e in _item_errors(cond, items)]
-        out[cond] = {"generator": gen, "items": items, "name": name, "file": f_rel,
-                     "sha256_lf": data_lists.sha256_bytes(raw.replace(b"\r\n", b"\n")),
-                     "prompt": p_rel, "prompt_sha256_lf": prompt_sha}
+    """{"generator", "items" (file order), "name", "file", "sha256_lf", "prompt", "prompt_sha256_lf"} of the
+    AUG-03 passage file; no other file in llm/ or prompts/ is read."""
+    errors = []
+    f_rel, p_rel = f"llm/{AUG03_LLM}.json", f"prompts/{AUG03_LLM}.md"
+    try:
+        raw = (d / f_rel).read_bytes()
+        prompt_sha = data_lists.sha256_lf(d / p_rel)
+    except OSError:
+        raise Refused([f"C01 {f_rel} or {p_rel}: missing or unreadable"])
+    try:
+        doc = json.loads(raw.decode("utf-8"))
+        gen, items = doc["generator"], doc["items"]
+        if not (isinstance(gen, dict) and all(isinstance(gen.get(k), str) for k in GENERATOR_KEYS)
+                and MODEL_RE.fullmatch(gen["model"]) and isinstance(items, list)):
+            raise TypeError
+    except (ValueError, KeyError, TypeError):
+        raise Refused([f"C04 {f_rel}: not JSON with a generator object (strings {', '.join(GENERATOR_KEYS)}; "
+                       "model of letters, digits, . _ -) and an items list"])
+    if gen["prompt_sha256"] != prompt_sha:
+        errors.append(f"C04 {f_rel}: generator.prompt_sha256 differs from the LF SHA-256 of {p_rel} "
+                      f"({prompt_sha[:12]}): the prompt changed after generation, or the record is wrong")
+    if not gen["prompt_file"].replace("\\", "/").endswith(p_rel):
+        errors.append(f"C04 {f_rel}: generator.prompt_file does not name {p_rel}")
+    errors += [f"C04 {f_rel}: {e}" for e in _item_errors(items)]
     if errors:
         raise Refused(errors)
-    return out
+    return {"generator": gen, "items": items, "name": AUG03_LLM, "file": f_rel,
+            "sha256_lf": data_lists.sha256_bytes(raw.replace(b"\r\n", b"\n")), "prompt": p_rel,
+            "prompt_sha256_lf": prompt_sha}
 
 
-def family_of(cond, n):
-    """Family code of item n (1-based) by the block layout of FAMILIES, or None when n is out of range."""
-    start = 1
-    for fam, size, _ in FAMILIES[cond]:
-        if start <= n < start + size:
-            return fam
-        start += size
-    return None
-
-
-def _item_errors(cond, items):
-    """Schema errors of one LLM file: item k (0-based) must be item n = k + 1 with the keys of its file."""
-    total = AUG03_SHORT + AUG03_LONG if cond == "AUG-03" else sum(size for _, size, _ in FAMILIES[cond])
+def _item_errors(items):
+    """Schema errors of the AUG-03 passage file: item k (0-based) must be item n = k + 1 with ITEM_KEYS."""
+    total = AUG03_SHORT + AUG03_LONG
     errors = []
     if len(items) != total:
         errors.append(f"{len(items)} items, expected {total}")
     for k, it in enumerate(items[:total]):
         n = k + 1
-        if not (isinstance(it, dict) and set(it) == ITEM_KEYS[cond]):
-            errors.append(f"item {n}: keys are not {', '.join(sorted(ITEM_KEYS[cond]))}")
+        if not (isinstance(it, dict) and set(it) == ITEM_KEYS):
+            errors.append(f"item {n}: keys are not {', '.join(sorted(ITEM_KEYS))}")
         elif not (B._is_int(it["n"]) and it["n"] == n):
             errors.append(f"item {n}: n is not {n} (items are numbered 1..{total} in file order)")
         elif not isinstance(it["text"], str):
             errors.append(f"item {n}: text is not a string")
         elif "\r" in it["text"]:
             errors.append(f"item {n}: text has a carriage return (the outputs are LF only)")
-        elif cond == "AUG-03":
+        else:
             want = "short" if n <= AUG03_SHORT else "long"
             if it["length"] != want or not B._nonempty_str(it["kind"]):
                 errors.append(f"item {n}: length is not {want} or kind is not a non-empty string")
-        elif it["family"] != family_of(cond, n):
-            errors.append(f"item {n}: family is not {family_of(cond, n)}")
     return errors[:20]
 
 
@@ -405,15 +373,9 @@ def one_line(text):
     return text.splitlines() == [text]
 
 
-def format_ok(cond, text):
-    """Rule 5: non-empty ASCII on one line; AUG-04 40-200 characters; AUG-05 3-40 words."""
-    if not (text.strip() and text.isascii() and one_line(text)):
-        return False
-    if cond == "AUG-04":
-        return AUG04_CHARS[0] <= len(text) <= AUG04_CHARS[1]
-    if cond == "AUG-05":
-        return AUG05_WORDS[0] <= len(text.split()) <= AUG05_WORDS[1]
-    return True
+def format_ok(text):
+    """Rule 5 (AUG-03 passages): non-empty ASCII on one line."""
+    return bool(text.strip() and text.isascii() and one_line(text))
 
 
 def leet_vocab(train, validation):
@@ -649,20 +611,14 @@ class Builder:
         self.idx = {"validation": B.key_index({"train": {}, "validation": src["validation"]}),
                     "train": B.key_index({"train": src["train"], "validation": {}}),
                     "dev": B.key_index({"train": dev, "validation": {}})}
-        self.dev_words = {}  # punct-key word count -> [(ID, words)] in ID order (one-word-edit candidates)
-        for i in sorted(dev):
-            words = build_lists.pk(dev[i][1]).split()
-            self.dev_words.setdefault(len(words), []).append((i, words))
         self.vocab = leet_vocab(src["train"], src["validation"])
         self.walk = {}
         for label in LABEL_ORDER:
             ids = sorted(sid for sid, lab, _ in src["tclean"] if lab == label)
             random.Random(f"s4-aug:{SELECTION_SEED}:label{label}").shuffle(ids)
             self.walk[label] = {"ids": ids, "pos": 0}
-        model = {c: v["generator"]["model"] for c, v in llm.items()}
-        self.version = {"AUG-01": AUG01_VERSION, "AUG-03": f"{AUG03_VERSION}+llm:{model['AUG-03']}:{LLM['AUG-03']}",
-                        "AUG-04": f"llm:{model['AUG-04']}:{LLM['AUG-04']}",
-                        "AUG-05": f"llm:{model['AUG-05']}:{LLM['AUG-05']}"}
+        self.version = {"AUG-01": AUG01_VERSION,
+                        "AUG-03": f"{AUG03_VERSION}+llm:{llm['generator']['model']}:{AUG03_LLM}"}
         self.cases = {}
         self.groups = []  # slot groups in filling order
         self.originals = []  # one row per walked original
@@ -705,11 +661,9 @@ class Builder:
     def fits(self, text):
         return max(self.token_len(text)) <= MAX_TOKENS
 
-    def auto_checks(self, cond, label, text, own=None):
-        """(exclusion reasons, flags) of one case text: rules 1, 2, 4 and 5 (see Rules)."""
+    def auto_checks(self, label, text, own):
+        """(exclusion reasons, flags) of one case text: rules 1, 2 and 4 (see Rules); own = its original."""
         reasons, flags = [], []
-        if cond in LLM_LABEL and not format_ok(cond, text):
-            reasons.append("format")
         for level, ids in zip(KEY_LEVELS, key_matches(text, self.idx["validation"])):
             if ids:
                 reasons.append(f"{level}={ids[0]}")
@@ -721,20 +675,10 @@ class Builder:
             reasons.append(f"label_conflict={min(conflict)}")
         same = {name: [s for s in ids if self.train[s][0] == str(label)]
                 for name, ids in (("train_normalised_key", nk_ids), ("train_punct_key", pk_ids))}
-        if cond in LLM_LABEL:  # new LLM text that repeats a training sentence is not new material
-            if any(same.values()):
-                reasons.append(f"train_material={min(s for ids in same.values() for s in ids)}")
-        else:  # train-derived case (its own original is skipped): a flag only
-            flags += [f"{name}={ids[0]}" for name, ids in same.items() if ids]
+        flags += [f"{name}={ids[0]}" for name, ids in same.items() if ids]  # train-derived case: a flag only
         dev = [s for ids in key_matches(text, self.idx["dev"]) for s in ids]
         if dev:
             reasons.append(f"dev_material={min(dev)}")
-        if cond in LLM_LABEL:
-            words = build_lists.pk(text).split()
-            near = [i for n in (len(words) - 1, len(words), len(words) + 1)
-                    for i, w in self.dev_words.get(n, ()) if B.one_word_edit(words, w)]
-            if near:
-                reasons.append(f"dev_one_word_edit={min(near)}")
         if not self.fits(text):
             reasons.append("length_over_256")
         return reasons, flags
@@ -744,7 +688,7 @@ class Builder:
         self.groups.append(g)
         return g
 
-    def settle(self, rec, g, original=None):
+    def settle(self, rec, g, original):
         """Store a checked record: auto_excluded when it has a reason, else assigned (up to the quota) or reserve."""
         cid = rec["case_id"]
         if rec["_reasons"]:
@@ -755,11 +699,10 @@ class Builder:
             remember(rec["text"], cid, self.seen)
         rec["_round0"] = rec["status"]
         self.cases[cid] = rec
-        if original is not None:
-            self.originals.append({"sentence_id": original[0], "label": g["label"], "condition": rec["condition"],
-                                   "subtype": rec["subtype"], "order": original[1], "_case": cid})
+        self.originals.append({"sentence_id": original[0], "label": g["label"], "condition": rec["condition"],
+                               "subtype": rec["subtype"], "order": original[1], "_case": cid})
 
-    def place(self, rec, g, original=None):
+    def place(self, rec, g, original):
         """Rule 3 for a record that passed the other checks, then settle()."""
         if not rec["_reasons"]:
             dup = first_seen(rec["text"], self.seen)
@@ -774,8 +717,6 @@ class Builder:
             for subtype in AUG01_SUBTYPES:
                 self.fill_aug01(subtype, label)
         self.fill_aug03()
-        for cond in ("AUG-04", "AUG-05"):
-            self.fill_llm(cond)
 
     def fill_aug01(self, subtype, label):
         g = self.new_group("AUG-01", subtype, label, N_MAIN)
@@ -788,15 +729,15 @@ class Builder:
             if out is None:
                 rec["_reasons"].append("no_eligible_char")
             else:
-                rec["_reasons"], rec["_flags"] = self.auto_checks("AUG-01", label, out, own=sid)
+                rec["_reasons"], rec["_flags"] = self.auto_checks(label, out, own=sid)
             self.place(rec, g, (sid, order))
 
     def passages(self):
         """{n: (length class, text)} of the usable AUG-03 passages (rule 5); the others -> passage_excluded."""
         pool, seen = {}, [{}, {}]
-        for it in self.llm["AUG-03"]["items"]:
+        for it in self.llm["items"]:
             n, text, reasons = it["n"], it["text"], []
-            if not format_ok("AUG-03", text):
+            if not format_ok(text):
                 reasons.append("format")
             else:
                 dev = [s for ids in key_matches(text, self.idx["dev"]) for s in ids]
@@ -804,7 +745,7 @@ class Builder:
                     reasons.append(f"dev_material={min(dev)}")
                 dup = first_seen(text, seen)
                 if dup is not None:
-                    reasons.append(f"duplicate_of={LLM['AUG-03']}:{dup:03d}")
+                    reasons.append(f"duplicate_of={AUG03_LLM}:{dup:03d}")
             if reasons:
                 self.passage_excluded.append({"n": n, "reasons": reasons})
                 continue
@@ -842,7 +783,7 @@ class Builder:
                     rec = self._record(f"aug-03-{sid[-6:]}", "AUG-03", "context", label, text, group=sid,
                                        source_split="train", source_id=sid, position=pos,
                                        context_ids=";".join(map(str, ctx)))
-                    rec["_reasons"], rec["_flags"] = self.auto_checks("AUG-03", label, text, own=sid)
+                    rec["_reasons"], rec["_flags"] = self.auto_checks(label, text, own=sid)
                     if not rec["_reasons"]:  # rule 3: earlier cases, then the other case of this pair
                         dup = first_seen(text, self.seen) or first_seen(text, pair_seen)
                         if dup:
@@ -863,18 +804,6 @@ class Builder:
                 for label in bad:  # the failing side is recorded and replaced; the pair is tried again
                     self.settle(recs[label], groups[label], cur[label])
                     cur[label] = self.next_original(label, "AUG-03")
-
-    def fill_llm(self, cond):
-        label, name = LLM_LABEL[cond], LLM[cond]
-        items = iter(self.llm[cond]["items"])
-        for fam, size, quota in FAMILIES[cond]:
-            g = self.new_group(cond, fam, label, quota)
-            for it in itertools.islice(items, size):
-                cid = f"aug-{cond[-2:]}-{it['n']:03d}"
-                rec = self._record(cid, cond, fam, label, it["text"], group=cid, source_split="new",
-                                   source_id=f"{name}:{it['n']:03d}")
-                rec["_reasons"], rec["_flags"] = self.auto_checks(cond, label, it["text"])
-                self.place(rec, g)
 
     # -- statuses after round 0
 
@@ -1007,7 +936,7 @@ def token_summary(b):
 def passage_flags(b):
     """Passages against the prompt format rules (numbers only, no exclusion; the reviewer decides)."""
     out = {"word_count_out_of_range": [], "forbidden_word_or_question": []}
-    for it in b.llm["AUG-03"]["items"]:
+    for it in b.llm["items"]:
         lo, hi = AUG03_WORDS[it["length"]]
         if not lo <= len(it["text"].split()) <= hi:
             out["word_count_out_of_range"].append(it["n"])
@@ -1059,9 +988,9 @@ def build_meta(b, src, fingerprints, overlap, rows, stats, ids, not_ready, files
                           "rob01_operations": f"scripts/build_dev_cases.py ROB01 ({B.ROB01_VERSION})",
                           "leet_map": B.LEET, "max_tokens": MAX_TOKENS, "aug03_tries": AUG03_TRIES,
                           "held_out": f"ROB-01 {HELD_OUT} (never used for training augmentation; refused, C08)"},
-        "generators": {v["name"]: {"file": v["file"], "sha256_lf": v["sha256_lf"], "prompt": v["prompt"],
-                                   "prompt_sha256_lf": v["prompt_sha256_lf"], "generator": v["generator"],
-                                   "items": len(v["items"])} for v in b.llm.values()},
+        "generators": {b.llm["name"]: {"file": b.llm["file"], "sha256_lf": b.llm["sha256_lf"],
+                                       "prompt": b.llm["prompt"], "prompt_sha256_lf": b.llm["prompt_sha256_lf"],
+                                       "generator": b.llm["generator"], "items": len(b.llm["items"])}},
         "tokenizers": fingerprints,
         "allocation": {f"label_{label}": {"train_clean_rows": len(b.walk[label]["ids"]),
                                           "walked": b.walk[label]["pos"],
@@ -1069,7 +998,7 @@ def build_meta(b, src, fingerprints, overlap, rows, stats, ids, not_ready, files
                        for label in LABEL_ORDER},
         "aug03_plan": b.plan,
         "aug03_passages": {"used": used, "excluded": b.passage_excluded,
-                           "unused": [it["n"] for it in b.llm["AUG-03"]["items"]
+                           "unused": [it["n"] for it in b.llm["items"]
                                       if it["n"] not in excluded and it["n"] not in used],
                            "single_label": single,
                            "prompt_format_flags": passage_flags(b)},
@@ -1181,8 +1110,8 @@ def check_outputs(d, files):
 
 
 def original_text(c, src):
-    """The train sentence a derived case comes from ('' for new cases)."""
-    return src["train"][c["source_id"]][1] if c["source_split"] == "train" else ""
+    """The train sentence the case comes from (every case is derived from one train original)."""
+    return src["train"][c["source_id"]][1]
 
 
 def render_view(b, rows, src):
@@ -1232,8 +1161,7 @@ def report(b, rows, meta, print_n, src):
         for c in pend:
             text = c["text"].replace("\r", "\\r").replace("\n", "\\n")
             say(f"{c['case_id']} label {c['label']} {c['position'] or c['subtype']}: {text}")
-            if original_text(c, src):
-                say(f"    original {c['source_id']}: {original_text(c, src)}")
+            say(f"    original {c['source_id']}: {original_text(c, src)}")
 
 
 def _parse_args(argv):

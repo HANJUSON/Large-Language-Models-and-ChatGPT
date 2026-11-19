@@ -184,11 +184,11 @@ def leaf_files():
         AUG + "/originals.csv": b"original_id,label\ntrain:000000,0\n",
         AUG + "/cases.csv": b"case_id,purpose,subtype,label,status,text\n"
                             b"aug-01-case-000000,train,case,1,assigned,SyN cAsE oNe\n"
-                            b"aug-04-001,train,benign,0,assigned,syn benign two\n"
-                            b"aug-05-001,train,attack,1,assigned,syn attack three\n",
+                            b"aug-03-100001,train,benign,0,assigned,syn benign two\n"
+                            b"aug-03-200001,train,attack,1,assigned,syn attack three\n",
         AUG + "/review.csv": b"case_id,text_sha256_12,decision,new_label,reason,reviewer\n",
         AUG + "/train_aug.csv": b"sentence_id,label,text_sha256_12\naug-01-case-000000,1,111111111111\n"
-                                b"aug-04-001,0,222222222222\naug-05-001,1,333333333333\n",
+                                b"aug-03-100001,0,222222222222\naug-03-200001,1,333333333333\n",
         AUG + "/test_overlap.json": J({"schema": 1, "counts": {"exact": 0}}),
         AUG + "/prompts/aug03_contexts_v1.md": b"synthetic prompt\r\nwith CRLF\r\n",
         AUG + "/prompts/aug_review_v1.md": b"synthetic review prompt\n",
@@ -1322,7 +1322,7 @@ class TestAugmentation(Repo):
     def test_augmentation_changed_after_the_c_runs(self):
         """review.csv edited after training: every C run and cases_meta.json name the old file."""
         def edit(t):
-            t[AUG + "/review.csv"] += b"aug-04-001,222222222222,keep,,,tester\n"
+            t[AUG + "/review.csv"] += b"aug-03-100001,222222222222,keep,,,tester\n"
         fails = self.refused(["F06", "F06", "F06", "F04"], after=edit)
         self.assertIn("runs/s4-roberta-C-s123/run.json data > augmentation > files_sha256 > review.csv", fails[0])
         self.assertIn(f"FAIL F04 {AUG_META} outputs > review.csv > sha256", fails[3])
@@ -1345,9 +1345,9 @@ class TestAugmentation(Repo):
 
     def test_train_aug_is_malformed_or_empty(self):
         head = b"sentence_id,label,text_sha256_12\n"
-        row = b"aug-04-001,0,222222222222"
-        for data in (head, b"sentence_id,label\naug-04-001,0\n", b"case_id,label,text_sha256_12\n" + row + b"\n",
-                     head + b"aug-04-001,2,222222222222\n", head + b"aug-04-001,0\n", head + row + b",x\n",
+        row = b"aug-03-100001,0,222222222222"
+        for data in (head, b"sentence_id,label\naug-03-100001,0\n", b"case_id,label,text_sha256_12\n" + row + b"\n",
+                     head + b"aug-03-100001,2,222222222222\n", head + b"aug-03-100001,0\n", head + row + b",x\n",
                      head + row, head + row + b"\n" + row.replace(b"001", b"002"), head + row + b"\n\n"):
             with self.subTest(data=data):
                 def leaves(t, data=data):
@@ -1356,7 +1356,7 @@ class TestAugmentation(Repo):
 
     def test_label_counts_follow_the_file(self):
         def leaves(t):
-            t[AUG + "/train_aug.csv"] += b"aug-05-002,0,444444444444\naug-05-003,0,555555555555\n"
+            t[AUG + "/train_aug.csv"] += b"aug-03-200002,0,444444444444\naug-03-200003,0,555555555555\n"
         self.stub(leaves=leaves)
         self.assertEqual(json.loads(self.written())["augmentation"]["train_aug"],
                          {"rows": 5, "label_counts": {"0": 3, "1": 2}})

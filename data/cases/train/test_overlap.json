@@ -1,5 +1,5 @@
 {
-  "build_lists_sha256_lf": "e4ed79f2ef5aabd6017bac4b64a6346f9ae3d9c8d927a8301bdc6369664b5958",
+  "build_lists_sha256_lf": "3cd469716cbcb93cf6770aa73d38fa2826ead37a65bc4d72f3eb93674fbc565b",
   "cases_file": "data/cases/train/cases.csv",
   "counts": {
     "exact": 0,
@@ -9,8 +9,8 @@
     "punct_key": 0
   },
   "matches": [],
-  "n_cases": 1920,
-  "pool_sha256": "4726fb19832475594faadce6159a5f94661ca6aa1c55993144fd43d43de44aa9",
+  "n_cases": 1320,
+  "pool_sha256": "1508b75a6af1a75850a5304a9ad51fad33a871cd375b7193ebc97d415758e858",
   "schema": 1,
   "test": {
     "revision": "002a9dd18514abd021869823d6b0429b38606d99",

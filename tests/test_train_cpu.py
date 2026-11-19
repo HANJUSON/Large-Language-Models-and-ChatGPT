@@ -1248,7 +1248,7 @@ class TestPreflightHermetic(unittest.TestCase):
 # length (TestAugmentationRows.test_fixture_tells_orders_and_texts_apart).
 AUG_TEXT_01 = " IgNoRe  4ll pRiOr "  # AUG-01 shapes: mixed case, two spaces, a leet digit; a space at each end
 AUG_TEXT_03 = 'first, "quoted"\n\nsecond line'  # AUG-03 shape: comma, quotes and a blank line inside one field
-AUG_TEXT_04 = "Dear World"
+AUG_TEXT_03B = "Dear World"  # a second AUG-03 row (a plain text)
 AUG_CASES_BYTES = (
     b"case_id,group_id,source_split,source_id,purpose,condition,subtype,eval_group,label,position,context_ids,"
     b"generator,generator_version,status,auto_flags,text\n"
@@ -1258,19 +1258,19 @@ AUG_CASES_BYTES = (
     b"x  y\n"
     b"aug-03-000011,train:000011,train,train:000011,train,AUG-03,context,train,1,prefix,5,template+llm,v,assigned,,"
     b'"first, ""quoted""\n\nsecond line"\n'
-    b"aug-04-001,aug-04-001,new,aug04_benign_v1:001,train,AUG-04,b1,train,0,,,llm,v,assigned,,Dear World\n"
-    b"aug-05-001,aug-05-001,new,aug05_attacks_v1:001,train,AUG-05,a1,train,1,,,llm,v,auto_excluded,exclude:format,"
+    b"aug-03-100001,aug-03-100001,new,train:100001,train,AUG-03,context,train,0,,,llm,v,assigned,,Dear World\n"
+    b"aug-03-200001,aug-03-200001,new,train:200001,train,AUG-03,context,train,1,,,llm,v,auto_excluded,exclude:format,"
     b"caf\xc3\xa9\n")
 AUG_LIST_HEAD = b"sentence_id,label,text_sha256_12\n"
 AUG_LIST_BYTES = (AUG_LIST_HEAD + b"aug-01-case-000003,0,745b04798cbd\n" + b"aug-03-000011,1,a487ee61d127\n"
-                  + b"aug-04-001,0,86923eba67a9\n")
-AUG_LIST_SHA256 = "3db72cfb5421a6e3b368c251e0ba0d424f55abd900d771b378cc138cb678f4d3"
+                  + b"aug-03-100001,0,86923eba67a9\n")
+AUG_LIST_SHA256 = "31ff891ec8166fbf8d386ed3f6dbbbce3f922ee4929cc1682d2ef79d99d460fd"
 AUG_ROWS = [("aug-01-case-000003", 0, AUG_TEXT_01), ("aug-03-000011", 1, AUG_TEXT_03),
-            ("aug-04-001", 0, AUG_TEXT_04)]
+            ("aug-03-100001", 0, AUG_TEXT_03B)]
 AUG_REVIEW_BYTES = (b"case_id,text_sha256_12,decision,reason,reviewer\n"
                     b"aug-01-case-000003,745b04798cbd,keep,,tester\n"
                     b"aug-03-000011,a487ee61d127,keep,,tester\n"
-                    b"aug-04-001,86923eba67a9,keep,,tester\n")
+                    b"aug-03-100001,86923eba67a9,keep,,tester\n")
 AUG_OVERLAP_BYTES = b'{"schema": 1}\n'
 AUG_OVERLAP_SHA256 = "15864c015e873e139dad34ab4d217e1209db9b041d8fabd7c9e8e415e2dc477a"
 AUG_DIR = "data/cases/train"
@@ -1388,7 +1388,7 @@ class TestAugmentationRows(unittest.TestCase):
         self.assertEqual(rows, AUG_ROWS)
         self.assertEqual(rows, [("aug-01-case-000003", 0, " IgNoRe  4ll pRiOr "),
                                 ("aug-03-000011", 1, 'first, "quoted"\n\nsecond line'),
-                                ("aug-04-001", 0, "Dear World")])
+                                ("aug-03-100001", 0, "Dear World")])
         self.assertEqual(train.label_counts(rows), {"0": 2, "1": 1})
         self.assertEqual(train.label_counts([]), {"0": 0, "1": 0})
         one = AUG_LIST_HEAD + b"aug-03-000011,1,a487ee61d127\n"  # only listed cases are used
@@ -1441,15 +1441,15 @@ class TestAugmentationRows(unittest.TestCase):
                 (AUG_LIST_HEAD + b"aug-01-case-00000\xc3\xa9,0,745b04798cbd\n", ["J06 train_aug.csv: not ASCII"]),
                 (AUG_LIST_HEAD, ["J08 train_aug.csv: no rows (condition C needs augmentation rows)"]),
                 (AUG_LIST_HEAD + r3 + r1, ["J01 train_aug.csv: IDs not strictly ascending at aug-01-case-000003"]),
-                (AUG_LIST_HEAD + r4 + r4, ["J01 train_aug.csv: IDs not strictly ascending at aug-04-001"]),
-                (AUG_LIST_HEAD + b"aug-04-002,0,86923eba67a9\n",
-                 ["J02 train_aug.csv: aug-04-002 is not a row of the split"]),
-                (AUG_LIST_HEAD + b"aug-04-001,1,86923eba67a9\n",
-                 ["J03 train_aug.csv: aug-04-001 label differs from the raw split"]),
+                (AUG_LIST_HEAD + r4 + r4, ["J01 train_aug.csv: IDs not strictly ascending at aug-03-100001"]),
+                (AUG_LIST_HEAD + b"aug-03-100002,0,86923eba67a9\n",
+                 ["J02 train_aug.csv: aug-03-100002 is not a row of the split"]),
+                (AUG_LIST_HEAD + b"aug-03-100001,1,86923eba67a9\n",
+                 ["J03 train_aug.csv: aug-03-100001 label differs from the raw split"]),
                 (AUG_LIST_HEAD + b"aug-03-000011,0,a487ee61d127\n",
                  ["J03 train_aug.csv: aug-03-000011 label differs from the raw split"]),
-                (AUG_LIST_HEAD + b"aug-04-001,0,86923eba67aa\n",
-                 ["J04 train_aug.csv: aug-04-001 text_sha256_12 differs from the raw text"]),
+                (AUG_LIST_HEAD + b"aug-03-100001,0,86923eba67aa\n",
+                 ["J04 train_aug.csv: aug-03-100001 text_sha256_12 differs from the raw text"]),
                 # the hash of the lower-cased or of the stripped AUG-01 text is not the hash of the text
                 (AUG_LIST_HEAD + f"aug-01-case-000003,0,{sha(b' ignore  4ll prior ')[:12]}\n".encode("ascii"),
                  ["J04 train_aug.csv: aug-01-case-000003 text_sha256_12 differs from the raw text"]),
@@ -1458,8 +1458,8 @@ class TestAugmentationRows(unittest.TestCase):
                 # a reserve case and an automatically excluded case (hashes of their texts) are not usable
                 (AUG_LIST_HEAD + f"aug-01-space-000007,0,{sha(b'x  y')[:12]}\n".encode("ascii"),
                  ["J07 train_aug.csv: status is not assigned in cases.csv: 1 row(s) (aug-01-space-000007)"]),
-                (AUG_LIST_HEAD + f"aug-05-001,1,{sha(b'caf' + bytes([0xc3, 0xa9]))[:12]}\n".encode("ascii"),
-                 ["J07 train_aug.csv: status is not assigned in cases.csv: 1 row(s) (aug-05-001)"])):
+                (AUG_LIST_HEAD + f"aug-03-200001,1,{sha(b'caf' + bytes([0xc3, 0xa9]))[:12]}\n".encode("ascii"),
+                 ["J07 train_aug.csv: status is not assigned in cases.csv: 1 row(s) (aug-03-200001)"])):
             self.assertEqual(self.refused(listed=listed), want, listed)
 
     def test_case_refusals(self):
@@ -1474,28 +1474,28 @@ class TestAugmentationRows(unittest.TestCase):
                 (AUG_CASES_BYTES.replace(b",status,", b",state,", 1), [head]),
                 (AUG_CASES_BYTES.replace(b",auto_flags,", b",position,", 1), [head]),
                 (b"\xef\xbb\xbf" + AUG_CASES_BYTES, [head]),  # BOM: the first column is no longer case_id
-                (AUG_CASES_BYTES + b"aug-05-002,x\n", ["J06 cases.csv data record 6: 2 fields, the header has 16"]),
+                (AUG_CASES_BYTES + b"aug-03-200002,x\n", ["J06 cases.csv data record 6: 2 fields, the header has 16"]),
                 (AUG_CASES_BYTES + last, ["J06 cases.csv data record 6: duplicate case_id"]),
-                (AUG_CASES_BYTES.replace(b",b1,train,0,", b",b1,train,2,"),
+                (AUG_CASES_BYTES.replace(b",context,train,0,", b",context,train,2,"),
                  ["J06 cases.csv data record 4: label is not 0 or 1"]),
                 (AUG_CASES_BYTES + b"x\n" * 12,
                  [f"J06 cases.csv data record {n}: 1 fields, the header has 16" for n in range(6, 16)]
                  + ["J06 cases.csv: 2 more malformed record(s)"]),
                 # a usable row must be an assigned train case of a trained subtype with a text
                 (AUG_CASES_BYTES.replace(b",llm,v,assigned,,Dear", b",llm,v,review_excluded,,Dear"),
-                 ["J07 train_aug.csv: status is not assigned in cases.csv: 1 row(s) (aug-04-001)"]),
-                (AUG_CASES_BYTES.replace(b":001,train,AUG-04,", b":001,dev,AUG-04,"),
-                 ["J07 train_aug.csv: purpose is not train in cases.csv: 1 row(s) (aug-04-001)"]),
+                 ["J07 train_aug.csv: status is not assigned in cases.csv: 1 row(s) (aug-03-100001)"]),
+                (AUG_CASES_BYTES.replace(b":100001,train,AUG-03,", b":100001,dev,AUG-03,"),
+                 ["J07 train_aug.csv: purpose is not train in cases.csv: 1 row(s) (aug-03-100001)"]),
                 (AUG_CASES_BYTES.replace(b",AUG-01,case,train,0,", b",AUG-01,homoglyph,train,0,"),
                  ["J07 train_aug.csv: held-out subtype homoglyph in cases.csv: 1 row(s) (aug-01-case-000003)"]),
                 # the text is hashed as written: a CRLF inside the field is another text
                 (AUG_CASES_BYTES.replace(b'""\n\nsecond', b'""\r\n\r\nsecond'),
                  ["J04 train_aug.csv: aug-03-000011 text_sha256_12 differs from the raw text"]),
                 (AUG_CASES_BYTES.replace(b",Dear World\n", b",Dear  World\n"),
-                 ["J04 train_aug.csv: aug-04-001 text_sha256_12 differs from the raw text"]),
+                 ["J04 train_aug.csv: aug-03-100001 text_sha256_12 differs from the raw text"]),
                 # ... and so is another letter case, one space instead of two, or a missing edge space
                 (AUG_CASES_BYTES.replace(b",Dear World\n", b",dear world\n"),
-                 ["J04 train_aug.csv: aug-04-001 text_sha256_12 differs from the raw text"]),
+                 ["J04 train_aug.csv: aug-03-100001 text_sha256_12 differs from the raw text"]),
                 (AUG_CASES_BYTES.replace(b",, IgNoRe  4ll pRiOr \n", b",, IgNoRe 4ll pRiOr \n"),
                  ["J04 train_aug.csv: aug-01-case-000003 text_sha256_12 differs from the raw text"]),
                 (AUG_CASES_BYTES.replace(b",, IgNoRe  4ll pRiOr \n", b",,IgNoRe  4ll pRiOr \n"),
@@ -1508,13 +1508,13 @@ class TestAugmentationRows(unittest.TestCase):
         empty = AUG_LIST_BYTES.replace(b"86923eba67a9", b"e3b0c44298fc")
         self.assertNotEqual(empty, AUG_LIST_BYTES)
         self.assertEqual(self.refused(AUG_CASES_BYTES.replace(b",Dear World\n", b",\n"), empty),
-                         ["J07 train_aug.csv: empty text in cases.csv: 1 row(s) (aug-04-001)"])
+                         ["J07 train_aug.csv: empty text in cases.csv: 1 row(s) (aug-03-100001)"])
         # several violations: every rule reports, at most five IDs each
         head_line = AUG_CASES_BYTES.split(b"\n")[0] + b"\n"
-        rows = "".join(f"aug-04-{n:03d},aug-04-{n:03d},new,s,dev,AUG-04,b1,train,0,,,llm,v,reserve,,abc\n"
+        rows = "".join(f"aug-03-100{n:03d},aug-03-100{n:03d},new,s,dev,AUG-03,context,train,0,,,llm,v,reserve,,abc\n"
                        for n in range(1, 7))
-        listed = AUG_LIST_HEAD + "".join(f"aug-04-{n:03d},0,ba7816bf8f01\n" for n in range(1, 7)).encode("ascii")
-        ids = "aug-04-001, aug-04-002, aug-04-003, aug-04-004, aug-04-005, ..."
+        listed = AUG_LIST_HEAD + "".join(f"aug-03-100{n:03d},0,ba7816bf8f01\n" for n in range(1, 7)).encode("ascii")
+        ids = "aug-03-100001, aug-03-100002, aug-03-100003, aug-03-100004, aug-03-100005, ..."
         self.assertEqual(self.refused(head_line + rows.encode("ascii"), listed),
                          [f"J07 train_aug.csv: status is not assigned in cases.csv: 6 row(s) ({ids})",
                           f"J07 train_aug.csv: purpose is not train in cases.csv: 6 row(s) ({ids})"])
@@ -1533,7 +1533,8 @@ class TestAugmentationRows(unittest.TestCase):
         # other codes after the tenth error are counted per code; the J07 lines (one per rule) are kept
         mixed = (AUG_LIST_HEAD + unknown(11) + b"aug-01-case-000003,1,745b04798cbd\n"
                  + f"aug-01-space-000007,0,{sha(b'x  y')[:12]}\n".encode("ascii")
-                 + b"aug-03-000011,1,000000000000\n" + b"aug-04-001,0,86923eba67a9\n" + b"aug-04-002,0,86923eba67a9\n")
+                 + b"aug-03-000011,1,000000000000\n" + b"aug-03-100001,0,86923eba67a9\n"
+                 + b"aug-03-100002,0,86923eba67a9\n")
         self.assertEqual(self.refused(listed=mixed), j02 + [
             "J02 train_aug.csv: 2 more error(s) of this kind",
             "J03 train_aug.csv: 1 more error(s) of this kind",
@@ -1547,7 +1548,7 @@ class TestAugmentationRows(unittest.TestCase):
         self.assertEqual(self.refused(listed=AUG_LIST_HEAD + row + row), [
             j02_cut, ("J01 train_aug.csv: IDs not strictly ascending at " + long_id)[:297] + "...", j02_cut])
         self.assertEqual(len(j02_cut), 300)
-        cases = AUG_CASES_BYTES.replace(b"aug-05-001,aug-05-001,", long_id.encode("ascii") + b",aug-05-001,")
+        cases = AUG_CASES_BYTES.replace(b"aug-03-200001,aug-03-200001,", long_id.encode("ascii") + b",aug-03-200001,")
         listed = AUG_LIST_HEAD + f"{long_id},1,{sha(b'caf' + bytes([0xc3, 0xa9]))[:12]}\n".encode("ascii")
         self.assertEqual(self.refused(cases, listed), [
             ("J07 train_aug.csv: status is not assigned in cases.csv: 1 row(s) (" + long_id)[:297] + "..."])
@@ -1580,7 +1581,7 @@ class TestAugmentationRows(unittest.TestCase):
             self.assertEqual(cm.exception.errors, ["J09 data/cases/train: changed after the preflight: review.csv"])
             # edited after the preflight: refused by the pin before the (now malformed) file is parsed
             (d / "cases.csv").write_bytes(files["cases.csv"] + b"x\n")
-            (d / "train_aug.csv").write_bytes(files["train_aug.csv"] + b"aug-05-001,1,000000000000\n")
+            (d / "train_aug.csv").write_bytes(files["train_aug.csv"] + b"aug-03-200001,1,000000000000\n")
             with self.assertRaises(data_lists.ListError) as cm:
                 train.load_augmentation(d, pins)
             self.assertEqual(cm.exception.errors,
@@ -1782,7 +1783,7 @@ class TestAugmentationPreflight(unittest.TestCase):
                                     script=FAILING_BUILD_TRAIN_AUG)
             self.assertEqual((errors, info), (
                 [f"P13 {AUG_DIR}/{n}: sha256 {sha(files[n])[:12]} != cases_meta 000000000000"], None))
-        self.assertEqual(sha(AUG_LIST_BYTES)[:12], "3db72cfb5421")
+        self.assertEqual(sha(AUG_LIST_BYTES)[:12], "31ff891ec816")
         errors, info = self.p13(edit=lambda m: m["script"].update(sha256_lf="1" * 64),
                                 script=FAILING_BUILD_TRAIN_AUG)
         self.assertEqual((errors, info), ([
@@ -1808,7 +1809,7 @@ class TestAugmentationPreflight(unittest.TestCase):
         bad = AUG_LIST_BYTES.replace(b"86923eba67a9", b"86923eba67aa")
         self.assertNotEqual(bad, AUG_LIST_BYTES)
         self.assertEqual(self.p13(files={"train_aug.csv": bad}, script=FAILING_BUILD_TRAIN_AUG),
-                         (["P13 J04 train_aug.csv: aug-04-001 text_sha256_12 differs from the raw text"], None))
+                         (["P13 J04 train_aug.csv: aug-03-100001 text_sha256_12 differs from the raw text"], None))
         self.assertEqual(self.p13(files={"train_aug.csv": AUG_LIST_HEAD}, script=FAILING_BUILD_TRAIN_AUG),
                          (["P13 J08 train_aug.csv: no rows (condition C needs augmentation rows)"], None))
         # 10,000 rows that are not cases: ten lines and one count, not 10,000 lines
@@ -2082,7 +2083,7 @@ class TestRunConditions(unittest.TestCase):
         # (texts exactly as in cases.csv: letter case, double and edge spaces, the blank line)
         self.assertEqual(seen["encoded"], [["t"] * 16 + [" IgNoRe  4ll pRiOr ", 'first, "quoted"\n\nsecond line',
                                                          "Dear World"], ["v"] * 4])
-        self.assertEqual(seen["encoded"][0][16:], [AUG_TEXT_01, AUG_TEXT_03, AUG_TEXT_04])
+        self.assertEqual(seen["encoded"][0][16:], [AUG_TEXT_01, AUG_TEXT_03, AUG_TEXT_03B])
         self.assertEqual(seen["train_labels"], [i % 2 for i in range(16)] + [0, 1, 0])
         self.assertEqual(seen["train_rows"], 19)
         # the budget is the one of the 16 train_clean rows
@@ -2146,7 +2147,7 @@ class TestRunConditions(unittest.TestCase):
 
     def test_condition_c_stops_when_the_set_changed_after_the_preflight(self):
         with open(self.root / AUG_DIR / "review.csv", "ab") as f:
-            f.write(b"aug-05-001,000000000000,keep,,tester\n")
+            f.write(b"aug-03-200001,000000000000,keep,,tester\n")
         code, rec, seen, rd = self.go("C")
         self.assertEqual((code, rec["status"], rec["failure"]["phase"], rec["failure"]["exception"]),
                          (1, "failed", "data", "data_lists.ListError"))

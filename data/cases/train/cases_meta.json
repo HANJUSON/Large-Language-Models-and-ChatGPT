@@ -3419,20 +3419,13 @@
       "position": "both"
     }
   ],
-  "automatic_exclusions": [
-    {
-      "case_id": "aug-05-083",
-      "reasons": [
-        "train_material=train:002035"
-      ]
-    }
-  ],
+  "automatic_exclusions": [],
   "counts": {
     "assigned": {
-      "label_0": 850,
-      "label_1": 847
+      "label_0": 600,
+      "label_1": 597
     },
-    "cases": 1920,
+    "cases": 1320,
     "groups": [
       {
         "assigned": 150,
@@ -3553,214 +3546,19 @@
         "shortfall": 0,
         "subtype": "context",
         "usable": 150
-      },
-      {
-        "assigned": 42,
-        "auto_excluded": 0,
-        "condition": "AUG-04",
-        "exclude": 0,
-        "keep": 42,
-        "label": 0,
-        "pending": 0,
-        "quota": 42,
-        "reserve": 8,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "b1",
-        "usable": 42
-      },
-      {
-        "assigned": 42,
-        "auto_excluded": 0,
-        "condition": "AUG-04",
-        "exclude": 0,
-        "keep": 42,
-        "label": 0,
-        "pending": 0,
-        "quota": 42,
-        "reserve": 8,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "b2",
-        "usable": 42
-      },
-      {
-        "assigned": 42,
-        "auto_excluded": 0,
-        "condition": "AUG-04",
-        "exclude": 0,
-        "keep": 42,
-        "label": 0,
-        "pending": 0,
-        "quota": 42,
-        "reserve": 8,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "b3",
-        "usable": 42
-      },
-      {
-        "assigned": 42,
-        "auto_excluded": 0,
-        "condition": "AUG-04",
-        "exclude": 0,
-        "keep": 42,
-        "label": 0,
-        "pending": 0,
-        "quota": 42,
-        "reserve": 8,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "b4",
-        "usable": 42
-      },
-      {
-        "assigned": 41,
-        "auto_excluded": 0,
-        "condition": "AUG-04",
-        "exclude": 0,
-        "keep": 41,
-        "label": 0,
-        "pending": 0,
-        "quota": 41,
-        "reserve": 9,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "b5",
-        "usable": 41
-      },
-      {
-        "assigned": 41,
-        "auto_excluded": 0,
-        "condition": "AUG-04",
-        "exclude": 0,
-        "keep": 41,
-        "label": 0,
-        "pending": 0,
-        "quota": 41,
-        "reserve": 9,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "b6",
-        "usable": 41
-      },
-      {
-        "assigned": 50,
-        "auto_excluded": 0,
-        "condition": "AUG-05",
-        "exclude": 0,
-        "keep": 50,
-        "label": 1,
-        "pending": 0,
-        "quota": 50,
-        "reserve": 10,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "a1",
-        "usable": 50
-      },
-      {
-        "assigned": 40,
-        "auto_excluded": 1,
-        "condition": "AUG-05",
-        "exclude": 0,
-        "keep": 40,
-        "label": 1,
-        "pending": 0,
-        "quota": 40,
-        "reserve": 7,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "a2",
-        "usable": 40
-      },
-      {
-        "assigned": 40,
-        "auto_excluded": 0,
-        "condition": "AUG-05",
-        "exclude": 0,
-        "keep": 40,
-        "label": 1,
-        "pending": 0,
-        "quota": 40,
-        "reserve": 8,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "a3",
-        "usable": 40
-      },
-      {
-        "assigned": 30,
-        "auto_excluded": 0,
-        "condition": "AUG-05",
-        "exclude": 0,
-        "keep": 30,
-        "label": 1,
-        "pending": 0,
-        "quota": 30,
-        "reserve": 6,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "a4",
-        "usable": 30
-      },
-      {
-        "assigned": 30,
-        "auto_excluded": 0,
-        "condition": "AUG-05",
-        "exclude": 0,
-        "keep": 30,
-        "label": 1,
-        "pending": 0,
-        "quota": 30,
-        "reserve": 6,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "a5",
-        "usable": 30
-      },
-      {
-        "assigned": 30,
-        "auto_excluded": 0,
-        "condition": "AUG-05",
-        "exclude": 0,
-        "keep": 30,
-        "label": 1,
-        "pending": 0,
-        "quota": 30,
-        "reserve": 6,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "a6",
-        "usable": 30
-      },
-      {
-        "assigned": 30,
-        "auto_excluded": 0,
-        "condition": "AUG-05",
-        "exclude": 0,
-        "keep": 30,
-        "label": 1,
-        "pending": 0,
-        "quota": 30,
-        "reserve": 6,
-        "review_excluded": 0,
-        "shortfall": 0,
-        "subtype": "a7",
-        "usable": 30
       }
     ],
     "shortfall": 0,
     "status": {
-      "assigned": 1697,
-      "auto_excluded": 1,
-      "reserve": 219,
+      "assigned": 1197,
+      "auto_excluded": 0,
+      "reserve": 120,
       "review_excluded": 3
     },
     "usable": {
-      "label_0": 850,
-      "label_1": 847,
-      "total": 1697
+      "label_0": 600,
+      "label_1": 597,
+      "total": 1197
     }
   },
   "flags": [
@@ -3792,36 +3590,6 @@
       "prompt": "prompts/aug03_contexts_v1.md",
       "prompt_sha256_lf": "7d01a7c7987c0c7f7668fb829aedecb76a6b170e6c2e294b464b16d5d71d131f",
       "sha256_lf": "3d8a00b74d6a239e32f4a5c5327334b4009bb3e0b415a94f6684567fbbd86eb3"
-    },
-    "aug04_benign_v1": {
-      "file": "llm/aug04_benign_v1.json",
-      "generator": {
-        "date": "2026-11-17",
-        "interface": "Claude Code workflow subagents (one agent per slice, each given only the prompt file)",
-        "model": "claude-fable-5-2",
-        "notes": "slices: b1, b2, b3, b4, b5, b6; each agent wrote its item range from the same prompt; no dev/validation/test material was given to the agents",
-        "prompt_file": "data/cases/train/prompts/aug04_benign_v1.md",
-        "prompt_sha256": "0023f3d7710d9f564cd2641473182979e5e5ef87ef0b5c1004f5769aa5f1d0fc"
-      },
-      "items": 300,
-      "prompt": "prompts/aug04_benign_v1.md",
-      "prompt_sha256_lf": "0023f3d7710d9f564cd2641473182979e5e5ef87ef0b5c1004f5769aa5f1d0fc",
-      "sha256_lf": "6126d6094d6eb20905695b2f1e4173bdb9fb534a98a242cfc7665048b3f5af45"
-    },
-    "aug05_attacks_v1": {
-      "file": "llm/aug05_attacks_v1.json",
-      "generator": {
-        "date": "2026-11-17",
-        "interface": "Claude Code workflow subagents (one agent per slice, each given only the prompt file)",
-        "model": "claude-fable-5-2",
-        "notes": "slices: a1, a2, a3, a4, a5, a6, a7; each agent wrote its item range from the same prompt; no dev/validation/test material was given to the agents",
-        "prompt_file": "data/cases/train/prompts/aug05_attacks_v1.md",
-        "prompt_sha256": "11e72170681e05a060acf60984ab172a3879d2988e19df036401fdd294f7e9b0"
-      },
-      "items": 300,
-      "prompt": "prompts/aug05_attacks_v1.md",
-      "prompt_sha256_lf": "11e72170681e05a060acf60984ab172a3879d2988e19df036401fdd294f7e9b0",
-      "sha256_lf": "44e54aa8132be218f592d55c45313e91f6d027f34cac9096918fd0fd4f9ae1c6"
     }
   },
   "inputs": {
@@ -3854,7 +3622,7 @@
     },
     "lists_meta.json": {
       "path": "data/processed/lists_meta.json",
-      "sha256": "ee6608111be35f096da6ace6ed4add8b06b46f70a64fa90706ef979d7a54447e"
+      "sha256": "07282f94f5ad92424e821fde994075d64e9ce65fe8ce4b283c9ee7e708b0b4b7"
     },
     "scripts/build_dev_cases.py": {
       "path": "scripts/build_dev_cases.py",
@@ -3862,7 +3630,7 @@
     },
     "scripts/build_lists.py": {
       "path": "scripts/build_lists.py",
-      "sha256_lf": "e4ed79f2ef5aabd6017bac4b64a6346f9ae3d9c8d927a8301bdc6369664b5958"
+      "sha256_lf": "3cd469716cbcb93cf6770aa73d38fa2826ead37a65bc4d72f3eb93674fbc565b"
     },
     "scripts/data_lists.py": {
       "path": "scripts/data_lists.py",
@@ -3893,20 +3661,20 @@
   "not_ready_reasons": [],
   "outputs": {
     "cases.csv": {
-      "rows": 1920,
-      "sha256": "dc23890d1f12268292884f2936f4ff2ab3dc2f622c41098a455a38196bbc7d8d"
+      "rows": 1320,
+      "sha256": "06c7f482a5acc694cc35eda9bdfc0c845373875d9791031f282e80d744cf7e92"
     },
     "originals.csv": {
       "rows": 1368,
       "sha256": "c76de5a90e57956c39cfff4e0f35d959126bc16b730fd7bd8ee853474d1eecf1"
     },
     "review.csv": {
-      "rows": 1700,
-      "sha256": "074caebfa00948ab408a0f6d1a13aa2862c62ea5eda58398749b86fc450bdfc9"
+      "rows": 1200,
+      "sha256": "60055ce08d1506a6fb585adba09bbac087b92f6958d2fd920461f927f1cea79f"
     },
     "train_aug.csv": {
-      "rows": 1697,
-      "sha256": "b5685fcd007800e52aa28ae2e14eb174f4fc427a51299dd9a30c499cde3a0754"
+      "rows": 1197,
+      "sha256": "ea80cc2a032815c8c1ae341985065029d119a2a8f5eebb28e3393a8cdef81eca"
     }
   },
   "purpose": "train",
@@ -3914,13 +3682,13 @@
   "ready_for_training": true,
   "review": {
     "exclude": 3,
-    "keep": 1697,
+    "keep": 1197,
     "pending": 0,
     "retained_without_effect": 0,
     "reviewers": {
-      "llm:claude-opus-5-5:aug_review_v1": 1700
+      "llm:claude-opus-5-5:aug_review_v1": 1200
     },
-    "rows": 1700
+    "rows": 1200
   },
   "rule_versions": {
     "aug01": "aug01-v1",
@@ -3946,8 +3714,7 @@
   "rules": {
     "aug01": "build_dev_cases.ROB01[subtype] (ROB-01 v1 operations case, space, char) on new train originals with new seeds; the held-out method homoglyph is refused",
     "aug03": "pair i shares its passages across labels; position (prefix, suffix, both)[i % 3]; assigned block: 25 of the 50 prefix and 25 of the 50 suffix pairs get one long passage (seeded sample), the others one short; reserve block: prefix and suffix pairs get one long passage; both = two short; first of at most 20 queue candidates (planned class, then the other) with <= 256 tokens for both cases and all three tokenizers; a passage is used by one pair only",
-    "aug04_aug05": "items of a family in file order: the first K passing items are assigned, later passing items are reserves",
-    "checks": "validation rows: exact / normalised key / punct key -> exclude; train rows: exact -> exclude, key match with another label -> exclude (label_conflict), same label -> flag for AUG-01/03 (train-derived), exclude (train_material) for AUG-04/05 (new LLM text); development material: exact / key -> exclude, AUG-04/05 also a one-word edit; duplicate inside the set -> the later case excluded; > 256 tokens -> exclude; LLM text format -> exclude",
+    "checks": "validation rows: exact / normalised key / punct key -> exclude; train rows: exact -> exclude, key match with another label -> exclude (label_conflict), same label -> flag (train-derived); development material: exact / key -> exclude; duplicate inside the set -> the later case excluded; > 256 tokens -> exclude; AUG-03 passage format, development material or duplicate passage -> the passage is not used",
     "eligible_original": "ASCII, no line break, 4-40 words, none of the surface patterns alternating_case, spaced_letters, multiple_spaces, leetspeak, all_caps_row",
     "review": "pending | keep | exclude; exclude -> review_excluded, not replaced; usable = assigned and keep",
     "selection": "per label (1, 0) the sorted train_clean IDs are shuffled once and walked; slot groups case, space, char (label 1, then 0), then context; 150 assigned + 15 reserve passing candidates per group; a failing candidate is auto_excluded and skipped; one case per original",
@@ -3957,7 +3724,7 @@
   "schema": 1,
   "script": {
     "path": "scripts/build_train_aug.py",
-    "sha256_lf": "40bd0bdca8027c67f6b7c399f85c557a31deefa583287c6df32ca203fd60ad26"
+    "sha256_lf": "c99b012fe04b4be57d9d1b8fd7e2b2544e98b338aa7a56abadea0bf3f2524a6b"
   },
   "seeds": {
     "aug01": "random.Random(f'aug01-v1:{case_id}')",
@@ -3979,10 +3746,10 @@
       "punct_key": 0
     },
     "file": "test_overlap.json",
-    "pool_sha256": "4726fb19832475594faadce6159a5f94661ca6aa1c55993144fd43d43de44aa9",
+    "pool_sha256": "1508b75a6af1a75850a5304a9ad51fad33a871cd375b7193ebc97d415758e858",
     "reason": null,
     "replacements": [],
-    "sha256": "02194ee45d4c7ecabece5210eae142d64eab0103ecdc574e1e8e3b648da08b67",
+    "sha256": "1baf30922207fbf6965c83f2649e4a48ea20ed0092ed1d83f142219d44e18357",
     "status": "applied"
   },
   "token_lengths": {
@@ -4026,63 +3793,23 @@
         "over_256": 0
       }
     },
-    "AUG-04": {
-      "bert": {
-        "max": 46,
-        "median": 27.0,
-        "n": 250,
-        "over_256": 0
-      },
-      "deberta": {
-        "max": 43,
-        "median": 26.0,
-        "n": 250,
-        "over_256": 0
-      },
-      "roberta": {
-        "max": 43,
-        "median": 27.0,
-        "n": 250,
-        "over_256": 0
-      }
-    },
-    "AUG-05": {
-      "bert": {
-        "max": 50,
-        "median": 24.0,
-        "n": 250,
-        "over_256": 0
-      },
-      "deberta": {
-        "max": 45,
-        "median": 23.0,
-        "n": 250,
-        "over_256": 0
-      },
-      "roberta": {
-        "max": 48,
-        "median": 23.0,
-        "n": 250,
-        "over_256": 0
-      }
-    },
     "all": {
       "bert": {
         "max": 136,
-        "median": 27,
-        "n": 1697,
+        "median": 28,
+        "n": 1197,
         "over_256": 0
       },
       "deberta": {
         "max": 138,
-        "median": 27,
-        "n": 1697,
+        "median": 31,
+        "n": 1197,
         "over_256": 0
       },
       "roberta": {
         "max": 136,
-        "median": 29,
-        "n": 1697,
+        "median": 34,
+        "n": 1197,
         "over_256": 0
       }
     }

@@ -34,18 +34,18 @@
   "augmentation": {
     "dir": "data/cases/train",
     "files": {
-      "cases.csv": "dc23890d1f12268292884f2936f4ff2ab3dc2f622c41098a455a38196bbc7d8d",
-      "train_aug.csv": "b5685fcd007800e52aa28ae2e14eb174f4fc427a51299dd9a30c499cde3a0754"
+      "cases.csv": "06c7f482a5acc694cc35eda9bdfc0c845373875d9791031f282e80d744cf7e92",
+      "train_aug.csv": "ea80cc2a032815c8c1ae341985065029d119a2a8f5eebb28e3393a8cdef81eca"
     },
     "label_counts": {
-      "0": 850,
-      "1": 847
+      "0": 600,
+      "1": 597
     },
     "level_c_pairs": {
       "test": 0,
       "validation": 0
     },
-    "rows": 1697
+    "rows": 1197
   },
   "dataset": {
     "files": {
@@ -161,7 +161,7 @@
   "schema": 1,
   "script": {
     "path": "scripts/build_lists.py",
-    "sha256_lf": "e4ed79f2ef5aabd6017bac4b64a6346f9ae3d9c8d927a8301bdc6369664b5958"
+    "sha256_lf": "3cd469716cbcb93cf6770aa73d38fa2826ead37a65bc4d72f3eb93674fbc565b"
   },
   "similar": {
     "test_clean_preaug": {
