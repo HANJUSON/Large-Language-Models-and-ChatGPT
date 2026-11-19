@@ -17,15 +17,15 @@
     "runs/s2-roberta-A-s42/metrics.json": "36f48bdca805836100b2d3c01e5444b8b271d77ffec15c6f3f579e63f8442c16",
     "runs/s2-roberta-A-s42/predictions_validation.csv": "26d776288032c5b3c7922cb58a2f835db7e8d92571912d3d9dae835aa9e1baa7",
     "runs/s2-roberta-A-s42/run.json": "fddbb0806e482c39f0019d0cc83d42a68e88f6b5afce21a02c73bf109ed3f887",
-    "runs/s4-roberta-C-s123/metrics.json": "fd9750ecf46154153f13b23f2a26cdb97e5f515f0780ee24ba1cf86145a43ac2",
-    "runs/s4-roberta-C-s123/predictions_validation.csv": "89b3af81f71ba4ea41769ea365315d30d7befc70262793a33f168fbc0759f213",
-    "runs/s4-roberta-C-s123/run.json": "40afcb15d851bc7566e5bb4e472460c7292e1138cadd99ddae5daf9b110a727e",
-    "runs/s4-roberta-C-s2026/metrics.json": "c69f9dd7c4627680d74442d23de32b18fb6e98d154fba736d5bbefbbd883fc29",
-    "runs/s4-roberta-C-s2026/predictions_validation.csv": "0a22ebb1542357e3a175048ac3349464abd746f833f63d0526a9435b4dc7340b",
-    "runs/s4-roberta-C-s2026/run.json": "bfe80f727b8fb720509bce65ff22c9cdb21b5f2c579e563b9e66c425bdfdc582",
-    "runs/s4-roberta-C-s42/metrics.json": "7d58037f64c353d08a782cc87c6b7af84eda03a2b2f00f14a330a4c679823013",
-    "runs/s4-roberta-C-s42/predictions_validation.csv": "8999aa8e854c5b9fee88c4fc8f57d2730513ad4e36567cb82bdbb2f9b97b2a70",
-    "runs/s4-roberta-C-s42/run.json": "21193ab9ff693942ca549fde9e47cc234c743ea847e48e17528af32a48cddf7f"
+    "runs/s4-roberta-C-s123/metrics.json": "3cff869e816e9a97806797e841d89f433c15e9a376f11933d4fd665453cb4e91",
+    "runs/s4-roberta-C-s123/predictions_validation.csv": "1d7270e341a856fab386e47ad1f9f1bb8b618727a258cb9b589222cefead53a5",
+    "runs/s4-roberta-C-s123/run.json": "ef8c27d60b2ff396c6d84c1d5bb3b3f1c05685770256e60b5a296305e80bbda7",
+    "runs/s4-roberta-C-s2026/metrics.json": "e25555e1a27d1b3bfb55a7dff1e4b0de9247b55638336c48e4fac0534e0d5ea0",
+    "runs/s4-roberta-C-s2026/predictions_validation.csv": "cb57057b25368e5ae90d31530f02be4b2672c910f96ff3cb1d9a933581e6e23b",
+    "runs/s4-roberta-C-s2026/run.json": "3770f80e656580ca27b5bcaa3a51eb33177da98c81be1f5e85ef6c72aa11c5f9",
+    "runs/s4-roberta-C-s42/metrics.json": "df34da5cb0ce34561dbb785cc0e73bc7a856abdad4b84863681d8d768716e65c",
+    "runs/s4-roberta-C-s42/predictions_validation.csv": "a1245a7c4511eaa551c8c7fc0df26a99fff2563bacb65eeffce77a4828e8e0f2",
+    "runs/s4-roberta-C-s42/run.json": "d7ece1252537db1d0b51a3d820a949e62c27faeee568b0d9b0cdea50ef6d0859"
   },
   "model": "roberta",
   "readme": "README 5.3 item 1 (threshold adjustment), IMP-01; written by scripts/select_thresholds.py",
@@ -48,7 +48,7 @@
       "validation_rows": 2101
     },
     {
-      "checkpoint_sha256": "cc455655b40f82b5807b9b625f3edad0d3e8edd8438197358ec90c1e6bb530ee",
+      "checkpoint_sha256": "d9814e4e4a0884e05a69790eaa65c21ab18a65c8919edb835b6b433718ee8b37",
       "condition": "C",
       "run_id": "s4-roberta-C-s42",
       "seed": 42,
@@ -66,7 +66,7 @@
       "validation_rows": 2101
     },
     {
-      "checkpoint_sha256": "d2e615856b793da7c529371312ce8e257880ca9c4aa87b9f7e92f7448e45c859",
+      "checkpoint_sha256": "0a865052356d93d1a67f1bf56e0d982a10e083e1c66ce70e1fcc17eaeeef3042",
       "condition": "C",
       "run_id": "s4-roberta-C-s123",
       "seed": 123,
@@ -84,11 +84,11 @@
       "validation_rows": 2101
     },
     {
-      "checkpoint_sha256": "3cd393efa1c54a2028cac7f8a863481d0dd8ea72784bc323905ac908cac706cd",
+      "checkpoint_sha256": "1d2a698804696f23c73f00597a333bb84f7fcc27a66bf77f2eba857d61cceb81",
       "condition": "C",
       "run_id": "s4-roberta-C-s2026",
       "seed": 2026,
-      "selected_step": 691,
+      "selected_step": 1382,
       "validation_clean_rows": 2097,
       "validation_rows": 2101
     }
@@ -156,18 +156,18 @@
     },
     {
       "base": {
-        "f1": 0.9880325514600288,
-        "f1_exact": "2064/2089",
-        "fn": 18,
-        "fp": 7,
-        "fpr": 0.0066857688634192934,
-        "fpr_exact": "7/1047",
-        "precision": 0.9932627526467758,
-        "precision_exact": "1032/1039",
-        "recall": 0.9828571428571429,
-        "recall_exact": "172/175",
-        "tn": 1040,
-        "tp": 1032
+        "f1": 0.975254730713246,
+        "f1_exact": "670/687",
+        "fn": 45,
+        "fp": 6,
+        "fpr": 0.0057306590257879654,
+        "fpr_exact": "2/349",
+        "precision": 0.9940652818991098,
+        "precision_exact": "335/337",
+        "recall": 0.9571428571428572,
+        "recall_exact": "67/70",
+        "tn": 1041,
+        "tp": 1005
       },
       "cap": {
         "a_fp": 10,
@@ -178,26 +178,26 @@
         "value": 0.019551098376313275
       },
       "cap_met": true,
-      "checkpoint_sha256": "cc455655b40f82b5807b9b625f3edad0d3e8edd8438197358ec90c1e6bb530ee",
+      "checkpoint_sha256": "d9814e4e4a0884e05a69790eaa65c21ab18a65c8919edb835b6b433718ee8b37",
       "chosen": {
-        "f1": 0.9881460407776197,
-        "f1_exact": "2084/2109",
-        "fn": 8,
-        "fp": 17,
-        "fpr": 0.01623686723973257,
-        "fpr_exact": "17/1047",
-        "precision": 0.983947119924457,
-        "precision_exact": "1042/1059",
-        "recall": 0.9923809523809524,
-        "recall_exact": "521/525",
-        "tn": 1030,
-        "tp": 1042
+        "f1": 0.9853010905642484,
+        "f1_exact": "2078/2109",
+        "fn": 11,
+        "fp": 20,
+        "fpr": 0.019102196752626553,
+        "fpr_exact": "20/1047",
+        "precision": 0.9811142587346553,
+        "precision_exact": "1039/1059",
+        "recall": 0.9895238095238095,
+        "recall_exact": "1039/1050",
+        "tn": 1027,
+        "tp": 1039
       },
       "condition": "D",
-      "k": -130,
-      "k_hi": -129,
-      "k_lo": -130,
-      "logit": -6.5,
+      "k": -138,
+      "k_hi": -138,
+      "k_lo": -138,
+      "logit": -6.9,
       "n_clean": 2097,
       "n_neg": 1047,
       "n_pos": 1050,
@@ -205,7 +205,7 @@
       "seed": 42,
       "selected_step": 2073,
       "source_condition": "C",
-      "threshold": 0.0015011822106316686
+      "threshold": 0.0010067707626149058
     },
     {
       "base": {
@@ -262,18 +262,18 @@
     },
     {
       "base": {
-        "f1": 0.9846005774783445,
-        "f1_exact": "1023/1039",
-        "fn": 27,
-        "fp": 5,
-        "fpr": 0.004775549188156638,
-        "fpr_exact": "5/1047",
-        "precision": 0.995136186770428,
-        "precision_exact": "1023/1028",
-        "recall": 0.9742857142857143,
-        "recall_exact": "341/350",
-        "tn": 1042,
-        "tp": 1023
+        "f1": 0.9812590100913022,
+        "f1_exact": "2042/2081",
+        "fn": 29,
+        "fp": 10,
+        "fpr": 0.009551098376313277,
+        "fpr_exact": "10/1047",
+        "precision": 0.9903006789524733,
+        "precision_exact": "1021/1031",
+        "recall": 0.9723809523809523,
+        "recall_exact": "1021/1050",
+        "tn": 1037,
+        "tp": 1021
       },
       "cap": {
         "a_fp": 3,
@@ -284,26 +284,26 @@
         "value": 0.012865329512893982
       },
       "cap_met": true,
-      "checkpoint_sha256": "d2e615856b793da7c529371312ce8e257880ca9c4aa87b9f7e92f7448e45c859",
+      "checkpoint_sha256": "0a865052356d93d1a67f1bf56e0d982a10e083e1c66ce70e1fcc17eaeeef3042",
       "chosen": {
-        "f1": 0.9890632429862102,
-        "f1_exact": "2080/2103",
-        "fn": 10,
+        "f1": 0.9852028639618139,
+        "f1_exact": "2064/2095",
+        "fn": 18,
         "fp": 13,
         "fpr": 0.012416427889207259,
         "fpr_exact": "13/1047",
-        "precision": 0.9876543209876543,
-        "precision_exact": "80/81",
-        "recall": 0.9904761904761905,
-        "recall_exact": "104/105",
+        "precision": 0.9875598086124402,
+        "precision_exact": "1032/1045",
+        "recall": 0.9828571428571429,
+        "recall_exact": "172/175",
         "tn": 1034,
-        "tp": 1040
+        "tp": 1032
       },
       "condition": "D",
-      "k": -137,
-      "k_hi": -136,
-      "k_lo": -137,
-      "logit": -6.85,
+      "k": -73,
+      "k_hi": -73,
+      "k_lo": -73,
+      "logit": -3.65,
       "n_clean": 2097,
       "n_neg": 1047,
       "n_pos": 1050,
@@ -311,7 +311,7 @@
       "seed": 123,
       "selected_step": 1382,
       "source_condition": "C",
-      "threshold": 0.0010583344846963882
+      "threshold": 0.025332702323794365
     },
     {
       "base": {
@@ -368,18 +368,18 @@
     },
     {
       "base": {
-        "f1": 0.988968824940048,
-        "f1_exact": "2062/2085",
-        "fn": 19,
-        "fp": 4,
-        "fpr": 0.0038204393505253103,
-        "fpr_exact": "4/1047",
-        "precision": 0.996135265700483,
-        "precision_exact": "1031/1035",
-        "recall": 0.981904761904762,
-        "recall_exact": "1031/1050",
-        "tn": 1043,
-        "tp": 1031
+        "f1": 0.9826923076923076,
+        "f1_exact": "511/520",
+        "fn": 28,
+        "fp": 8,
+        "fpr": 0.007640878701050621,
+        "fpr_exact": "8/1047",
+        "precision": 0.9922330097087378,
+        "precision_exact": "511/515",
+        "recall": 0.9733333333333334,
+        "recall_exact": "73/75",
+        "tn": 1039,
+        "tp": 1022
       },
       "cap": {
         "a_fp": 3,
@@ -390,34 +390,34 @@
         "value": 0.012865329512893982
       },
       "cap_met": true,
-      "checkpoint_sha256": "3cd393efa1c54a2028cac7f8a863481d0dd8ea72784bc323905ac908cac706cd",
+      "checkpoint_sha256": "1d2a698804696f23c73f00597a333bb84f7fcc27a66bf77f2eba857d61cceb81",
       "chosen": {
-        "f1": 0.9900142653352354,
-        "f1_exact": "694/701",
-        "fn": 9,
-        "fp": 12,
-        "fpr": 0.011461318051575931,
-        "fpr_exact": "4/349",
-        "precision": 0.9886039886039886,
-        "precision_exact": "347/351",
-        "recall": 0.9914285714285714,
-        "recall_exact": "347/350",
-        "tn": 1035,
-        "tp": 1041
+        "f1": 0.9861707200762995,
+        "f1_exact": "2068/2097",
+        "fn": 16,
+        "fp": 13,
+        "fpr": 0.012416427889207259,
+        "fpr_exact": "13/1047",
+        "precision": 0.9875835721107927,
+        "precision_exact": "1034/1047",
+        "recall": 0.9847619047619047,
+        "recall_exact": "517/525",
+        "tn": 1034,
+        "tp": 1034
       },
       "condition": "D",
-      "k": -88,
-      "k_hi": -87,
-      "k_lo": -88,
-      "logit": -4.4,
+      "k": -114,
+      "k_hi": -109,
+      "k_lo": -119,
+      "logit": -5.7,
       "n_clean": 2097,
       "n_neg": 1047,
       "n_pos": 1050,
       "run_id": "s4-roberta-C-s2026",
       "seed": 2026,
-      "selected_step": 691,
+      "selected_step": 1382,
       "source_condition": "C",
-      "threshold": 0.01212843507528305
+      "threshold": 0.0033348072320222855
     }
   ]
 }

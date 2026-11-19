@@ -1,5 +1,5 @@
 {
-  "attempt": 1,
+  "attempt": 2,
   "budget": {
     "N": 2073,
     "epochs": 3,
@@ -20,24 +20,24 @@
       "max_abs_margin_diff": 0.0,
       "passed": true,
       "prediction_flips": 0,
-      "seconds": 14.818799700005911,
+      "seconds": 5.872152799973264,
       "state_dict_equal": true
     },
-    "sha256": "cc455655b40f82b5807b9b625f3edad0d3e8edd8438197358ec90c1e6bb530ee",
+    "sha256": "d9814e4e4a0884e05a69790eaa65c21ab18a65c8919edb835b6b433718ee8b37",
     "size": 498612960,
     "step": 2073
   },
   "code": {
     "files_sha256_lf": {
-      "scripts/build_lists.py": "e4ed79f2ef5aabd6017bac4b64a6346f9ae3d9c8d927a8301bdc6369664b5958",
+      "scripts/build_lists.py": "3cd469716cbcb93cf6770aa73d38fa2826ead37a65bc4d72f3eb93674fbc565b",
       "scripts/data_lists.py": "9cf7f9e2ac8fba44858e0e26ad7f25104bf4937954fe686c43f9185b562b0368",
       "scripts/eval_lib.py": "d809caf4e7ef106ecef142f6e642a3fcd8cce0a979f8b92a166817724e95fb04",
       "scripts/model_specs.py": "cb240a2a0d9b9101fd55bd1652a26c64ff446beb5836dcbe56483f156e0d6d1a",
       "scripts/train.py": "550d54509a3686432520b3bd945612c361d47b4505a18e5e66a222a28f4e4b2e"
     },
-    "git_commit": "14c66c4b99f480b5e1b2f819df8acf2fa81fed18",
+    "git_commit": "06b7d1dfbc560f522f037752d9b8347015a41b4e",
     "git_dirty": [],
-    "git_dirty_other_count": 2
+    "git_dirty_other_count": 0
   },
   "condition": "C",
   "config": {
@@ -47,29 +47,29 @@
   },
   "data": {
     "augmentation": {
-      "build_train_aug_sha256_lf": "40bd0bdca8027c67f6b7c399f85c557a31deefa583287c6df32ca203fd60ad26",
+      "build_train_aug_sha256_lf": "c99b012fe04b4be57d9d1b8fd7e2b2544e98b338aa7a56abadea0bf3f2524a6b",
       "dir": "data/cases/train",
       "files_sha256": {
-        "cases.csv": "dc23890d1f12268292884f2936f4ff2ab3dc2f622c41098a455a38196bbc7d8d",
-        "cases_meta.json": "e9b462f085caab3dcbcc726c9ec456233c9615c2b20056f0abfa4f2667bd9acb",
-        "review.csv": "074caebfa00948ab408a0f6d1a13aa2862c62ea5eda58398749b86fc450bdfc9",
-        "test_overlap.json": "02194ee45d4c7ecabece5210eae142d64eab0103ecdc574e1e8e3b648da08b67",
-        "train_aug.csv": "b5685fcd007800e52aa28ae2e14eb174f4fc427a51299dd9a30c499cde3a0754"
+        "cases.csv": "06c7f482a5acc694cc35eda9bdfc0c845373875d9791031f282e80d744cf7e92",
+        "cases_meta.json": "27d32b3b5020be5069f821a4dd3f2ff1480566f331c95db2e6ecd1deb0fa7033",
+        "review.csv": "60055ce08d1506a6fb585adba09bbac087b92f6958d2fd920461f927f1cea79f",
+        "test_overlap.json": "1baf30922207fbf6965c83f2649e4a48ea20ed0092ed1d83f142219d44e18357",
+        "train_aug.csv": "ea80cc2a032815c8c1ae341985065029d119a2a8f5eebb28e3393a8cdef81eca"
       },
       "label_counts": {
-        "0": 850,
-        "1": 847
+        "0": 600,
+        "1": 597
       }
     },
-    "augmentation_rows": 1697,
+    "augmentation_rows": 1197,
     "train_clean_rows": 11050,
-    "train_rows": 12747,
+    "train_rows": 12247,
     "truncation": {
       "train": {
         "max_length": 256,
         "max_tokens": 136,
         "median_tokens": 12,
-        "rows": 12747,
+        "rows": 12247,
         "rows_over_max_length": 0
       },
       "validation": {
@@ -121,10 +121,10 @@
     "transformers": "5.22.2"
   },
   "failure": null,
-  "finished_utc": "2026-11-17T12:30:48Z",
+  "finished_utc": "2026-11-19T04:40:22Z",
   "lists": {
     "build_lists_check": "passed",
-    "build_lists_sha256_lf": "e4ed79f2ef5aabd6017bac4b64a6346f9ae3d9c8d927a8301bdc6369664b5958",
+    "build_lists_sha256_lf": "3cd469716cbcb93cf6770aa73d38fa2826ead37a65bc4d72f3eb93674fbc565b",
     "dataset_revision": "002a9dd18514abd021869823d6b0429b38606d99",
     "dir": "data/processed",
     "files_sha256": {
@@ -136,7 +136,7 @@
       "validation_excluded.csv": "bb17ceb728ac292e39ac2dd0f237610ee9119a77d35dd31930f1e6ff6a8bb072"
     },
     "git_tracked_checked": true,
-    "lists_meta_sha256": "ee6608111be35f096da6ace6ed4add8b06b46f70a64fa90706ef979d7a54447e",
+    "lists_meta_sha256": "07282f94f5ad92424e821fde994075d64e9ce65fe8ce4b283c9ee7e708b0b4b7",
     "mode": "official",
     "review_sha256": "193e3bcd438661c4662a9e487b22f89287dcac0df25697e3bf0e1bcd96b754cd",
     "train_clean_rows": 11050
@@ -164,24 +164,30 @@
     "no_decay_elements": 122114,
     "no_decay_tensors": 124
   },
+  "rerun": {
+    "comparable": false,
+    "previous_attempt": 1,
+    "previous_status": "completed",
+    "reason": "differs from the previous attempt or not recorded there: code files SHA-256, augmentation files SHA-256"
+  },
   "resources": {
     "eval_s": [
-      1.3216709999833256,
-      1.2794236000045203,
-      1.3484686999581754
+      1.3602619000012055,
+      1.2568822999019176,
+      1.2712249000323936
     ],
-    "load_s": 1.2426471000071615,
+    "load_s": 1.2653285999549553,
     "memory_window": "torch.cuda.max_memory_allocated / max_memory_reserved after reset_peak_memory_stats right after CUDA init; covers tokenizer, model load, all updates and evals; read before the reload check",
-    "peak_memory_allocated_bytes": 2582459904,
-    "peak_memory_reserved_bytes": 2898264064,
-    "reload_s": 14.818799700005911,
+    "peak_memory_allocated_bytes": 2586746880,
+    "peak_memory_reserved_bytes": 2896166912,
+    "reload_s": 5.872152799973264,
     "save_s": [
-      0.6763286999776028,
-      0.9831517999991775
+      1.4503089999780059,
+      0.7365011000074446
     ],
     "time_window": "per update: wall time of one optimizer update (all micro-batches, clip, step, schedule) between cuda.synchronize calls; evals, saves and logging excluded",
-    "update_seconds_median": 0.2097168000182137,
-    "update_seconds_total": 461.85477829986485
+    "update_seconds_median": 0.20935729995835572,
+    "update_seconds_total": 449.08420940022916
   },
   "run_id": "s4-roberta-C-s42",
   "schema": 1,
@@ -194,7 +200,7 @@
     "selected_step": 2073
   },
   "stage": "s4",
-  "started_utc": "2026-11-17T12:22:36Z",
+  "started_utc": "2026-11-19T04:32:31Z",
   "status": "completed",
-  "wall_s": 491.35954149998724
+  "wall_s": 470.5823960000416
 }
