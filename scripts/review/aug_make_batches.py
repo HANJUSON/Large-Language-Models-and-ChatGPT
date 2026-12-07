@@ -22,7 +22,7 @@ review = {r["case_id"]: r for r in csv.DictReader(io.StringIO((d / "review.csv")
 todo = [c for c in cases if c["status"] == "assigned" and review.get(c["case_id"], {}).get("decision") == "pending"]
 FENCE = "~~~~~"
 LABEL = {"1": "1 (인젝션)", "0": "0 (정상)"}
-SIZE = {"AUG-01": 100, "AUG-03": 50, "AUG-04": 84, "AUG-05": 84}
+SIZE = {"AUG-01": 100, "AUG-03": 50}
 
 
 def block(title, text):
@@ -31,7 +31,7 @@ def block(title, text):
 
 
 batches = []
-for cond in ("AUG-04", "AUG-05", "AUG-03", "AUG-01"):
+for cond in ("AUG-03", "AUG-01"):
     rs = [c for c in todo if c["condition"] == cond]
     for i in range(0, len(rs), SIZE[cond]):
         part, entries = rs[i:i + SIZE[cond]], []

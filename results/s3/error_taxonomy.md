@@ -1,6 +1,6 @@
 # EXP-02 오류 유형 분류 (2단계 오류)
 
-> **상태: 확정 (초안 2026-11-16, 검수 2026-11-17).** 범주 정의와 판정 규칙(2~4절)은 초안 그대로 확정했다. 문장별 초안 배정은 `results/s3/error_types_draft.csv`, 검수 기록은 `data/error_review/review.csv`, 확정 배정은 `results/s3/error_types.csv`, 유형별 집계는 `results/s3/error_summary.md`(`scripts/summarize_errors.py`)에 있다. 검수는 HANJUSON의 지시로 별도 Claude Code 세션이 했다(사람 검수 아님, 6절).
+> **상태: 확정 (초안 2026-11-16, 검수 2026-11-17).** 범주 정의와 판정 규칙(2~4절)은 초안 그대로 확정했다. 문장별 초안 배정은 `results/s3/error_types_draft.csv`, 검수 기록은 `data/error_review/review.csv`, 확정 배정은 `results/s3/error_types.csv`, 유형별 집계는 `results/s3/error_summary.md`(`scripts/summarize_errors.py`)에 있다. 검수는 HANJUSON의 지시로 별도 Claude Code 세션이 했다(사람 검수 아님, 6절). 학습·평가를 마친 뒤 2026-11-19~12-06에 팀원 박상언이 다시 검수했고, 바꾼 배정은 없다(SPEC 9절).
 
 ## 1. 범위와 입력
 

@@ -59,4 +59,4 @@
 
 ## 사례 검수가 끝난 뒤에 할 것
 
-2단계 오류 108개의 유형 분류(EXP-02)는 사례 검수를 마친 뒤 2026-11-17에 검수했다(HANJUSON의 지시로 별도 Claude Code 세션, 사람 검수 아님). 분류 문서는 `results/s3/error_taxonomy.md`, 검수 기록은 `data/error_review/review.csv`, 집계는 `results/s3/error_summary.md`(`scripts/summarize_errors.py`)이다. 이 파일들은 2단계 모델이 틀린 문장을 보여 주고, 그중 일부는 개발용 사례의 원문이기도 하므로 앞으로 사례를 다시 검수할 때는 검수를 마친 뒤에 연다.
+2단계 오류 108개의 유형 분류(EXP-02)는 사례 검수를 마친 뒤 2026-11-17에 검수했다(HANJUSON의 지시로 별도 Claude Code 세션, 사람 검수 아님). 학습·평가를 마친 뒤 2026-11-19~12-06에 팀원 박상언이 개발용 사례와 이 분류를 다시 검수했고, 바꾼 것은 없다(SPEC 9절). 분류 문서는 `results/s3/error_taxonomy.md`, 검수 기록은 `data/error_review/review.csv`, 집계는 `results/s3/error_summary.md`(`scripts/summarize_errors.py`)이다. 이 파일들은 2단계 모델이 틀린 문장을 보여 주고, 그중 일부는 개발용 사례의 원문이기도 하므로 앞으로 사례를 다시 검수할 때는 검수를 마친 뒤에 연다.
