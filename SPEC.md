@@ -610,6 +610,7 @@ ROB-03 공격 사례의 탐지율 (원문 → 문맥 추가):
 **4단계 개발 결과 (2026-11-19, 두 유형 1,197건으로 학습한 C, `results/s4/`, `scripts/select_thresholds.py`·`scripts/eval_abcd.py`):** 아래는 모두 개발 자료(`validation_clean` 2,097행과 개발용 사례 650건)의 결과이고, RQ의 최종 판정이 아니다. 값은 3-seed 평균, 대괄호는 6.1의 짝지은 bootstrap 95% CI(A 대비 차이)다. A와 B는 2단계 체크포인트와 그 점수에서 고른 임계값을 쓴다.
 
 - C 조건 학습: `runs/s4-roberta-C-s42`·`s123`·`s2026`. 정제 train 11,050행 + 증강 1,197행 = 12,247행, N = 2,073 update, 평가 시점 691·1,382·2,073. 선택 step은 2,073 / 1,382 / 1,382, update 시간 합계 449 / 418 / 418초, 최대 할당 메모리 2.59GB다. A와 C의 실행 기록에서 예산·설정·목록 파일·모델 가중치·환경이 같고, 코드 파일과 `lists_meta.json`의 SHA-256은 다르다(`scripts/eval_abcd.py`가 대조해 `results/s4/summary.json`에 적는다).
+- 설계 변경 이력(2026-11-19): 처음 설계에는 Claude가 새로 쓴 정상 문장(AUG-04, 레이블 0)과 공격 문장(AUG-05, 레이블 1) 500건도 있었다(증강 1,697건, 학습 12,747행). AI가 작성한 레이블을 신뢰할 수 없어 이 두 유형을 빼고 C를 다시 학습했으며, D의 임계값도 다시 골랐다(B는 A 체크포인트를 쓰므로 그대로다). 뺀 이유는 레이블 검증이며 성능이 아니다. 처음 설계의 개발 결과는 ROB-01 평가군 정상 FPR 0.029, ROB-01~03 평가군 변형 공격 탐지율 0.927, `validation_clean` F1 0.9872로 현재 설계보다 오히려 나았다. 그래서 `runs/s4-roberta-C-s*/run.json`은 2번째 시도(`attempt: 2`)이고, 첫 시도의 기록은 태그 `freeze-1`의 `runs/s4-roberta-C-s*/attempts/1/`에 있다. `scripts/build_train_aug.py` 머리말의 "archived as attempt 1"도 이 기록을 가리킨다(이 파일의 SHA-256이 `data/cases/train/cases_meta.json`에 고정되어 있어 머리말은 고치지 않는다).
 - 임계값(B는 A 체크포인트, D는 C 체크포인트, seed 42 / 123 / 2026): B는 logit −7.40 / −2.90 / −5.60, D는 −6.90 / −3.65 / −5.70이다(`results/s4/thresholds.csv`). 여섯 경우 모두 FPR 상한을 만족하는 후보가 있었다.
 
 `validation_clean` (B·D의 임계값은 이 행들에서 골랐으므로 B·D 값은 선택에 쓴 자료의 값이다):
