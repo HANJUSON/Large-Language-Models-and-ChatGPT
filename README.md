@@ -50,6 +50,15 @@ RoBERTa는 정제 검증셋에서 평균 F1이 **0.9864**로 가장 높아 대�
 
 **발표** · 2026년 12월 7일(월) 10:00–11:50. 팀당 **슬라이드 5장 이내, 발표 5분 이내**. 점수를 받으려면 팀명·팀장·팀원 명단과 각자 역할, 해결한 문제, 선정 모델과 이유, 사용한 방법, 표와 그래프로 정리한 실험 결과를 모두 슬라이드에 넣어야 한다. [발표 공지](공지/announcements_445204_팀_프로젝트_발표_공지.md)
 
+## 결과 재현
+
+README와 결과보고서의 수치는 `results/`의 파일에서 나왔다. 명령은 저장소 루트에서 실행하고, 사전학습 가중치를 처음 내려받을 때를 빼고는 `PYTHONUTF8=1 HF_HUB_OFFLINE=1`을 붙인다.
+
+1. **환경.** Python 3.14.3과 NVIDIA GPU(CUDA 13.0)에서 `python -m pip install -r requirements.txt`를 실행하고, `git lfs pull`로 체크포인트 12개(약 6GB)를 받는다.
+2. **점검.** `scripts/check_env.py`, `scripts/check_weights.py --download`, `python -m unittest discover -s tests`를 실행한다.
+3. **결과 재계산.** 저장된 체크포인트로 `scripts/summarize_s2.py`, `scripts/eval_cases.py`, `scripts/eval_abcd.py`를 `--out <새 폴더>`로 실행해 `results/`의 같은 파일과 비교한다. `scripts/summarize_errors.py`와 `scripts/select_thresholds.py`는 `--check`로 바로 비교한다.
+4. **재학습(선택).** `scripts/train.py --model <bert|roberta|deberta> --seed <42|123|2026> --rerun`으로 다시 학습한다. 조건 C는 `--model roberta --condition C`를 쓴다. 실행 1회는 약 5.5~7.5분이고, `--rerun`은 저장된 실행과의 차이를 `run.json`에 기록한다.
+
 ## 자료 찾아보기
 
 - [S-Labs 데이터 설명](datasets/s-labs-prompt-injection/README.md) · [공통 학습 설정](configs/train.json)
